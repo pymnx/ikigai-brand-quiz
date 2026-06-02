@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ikigai Brand Archetype Quiz | کوییز آرکتایپ برند ایکیگای</title>
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        /* ===== Claude.ai-inspired Theme ===== */
+        :root {
+            --bg: #FAF9F6;
+            --surface: #F2F0EB;
+            --surface2: #E8E4DC;
+            --accent: #D97757;
+            --accent-dark: #C4613D;
+            --accent-light: #F5EDE8;
+            --text: #1A1816;
+            --text-muted: #6B6860;
+            --border: #DDD9D0;
+            --white: #FFFFFF;
+            --king: #C17F24;
+            --king-light: #FBF3E4;
+            --green: #2D7A4F;
+            --green-light: #EAF5EE;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--surface);
+            min-height: 100vh;
+            padding: 24px 16px;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: var(--bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: 28px 36px 24px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-logo {
+            width: 36px; height: 36px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 1.1em; font-weight: bold;
+        }
+
+        .header-name {
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .header-links {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .header-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875em;
+            display: flex; align-items: center; gap: 5px;
+            transition: color 0.2s;
+        }
+
+        .header-links a:hover { color: var(--accent); }
+
+        .header-main { text-align: center; padding: 8px 0 4px; }
+
+        .header-main h1 {
+            font-size: 1.75em;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .header-main p {
+            font-size: 0.95em;
+            color: var(--text-muted);
+        }
+
+        .content { padding: 36px; }
+
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.25s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 28px 0;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .stat-card .label { font-size: 0.9em; color: var(--text-muted); }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 11px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(217,119,87,0.35);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover { background: var(--surface2); color: var(--text); }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1DAA54;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+        }
+
+        .btn-king {
+            background: var(--king);
+            color: white;
+        }
+
+        .btn-king:hover {
+            background: #A86C1A;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(193,127,36,0.35);
+        }
+
+        /* Path Selection */
+        .path-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0;
+        }
+
+        .path-card {
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: var(--bg);
+        }
+
+        .path-card:hover { border-color: var(--accent); background: var(--accent-light); }
+        .path-card.selected { border-color: var(--accent); background: var(--accent-light); }
+        .path-emoji { font-size: 2.5em; margin-bottom: 12px; }
+        .path-name { font-size: 1.15em; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+        .path-desc { color: var(--text-muted); font-size: 0.875em; }
+
+        /* Quiz */
+        .progress-bar {
+            background: var(--surface2);
+            height: 6px;
+            border-radius: 3px;
+            margin: 12px 0 24px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: var(--accent);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .question-container { margin: 20px 0; }
+
+        .question-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 18px 22px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .question-number {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.825em;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .question-text { font-size: 1.15em; color: var(--text); font-weight: 500; line-height: 1.5; }
+
+        .answers { display: grid; gap: 10px; margin: 16px 0; }
+
+        .answer-btn {
+            padding: 14px 18px;
+            border: 1.5px solid var(--border);
+            background: var(--bg);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            font-size: 0.95em;
+            width: 100%;
+            color: var(--text);
+        }
+
+        .answer-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+
+        .answer-btn.selected {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            font-weight: 600;
+        }
+
+        .navigation { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; }
+
+        /* ===== RESULTS PAGE ===== */
+
+        .archetype-hero {
+            background: var(--text);
+            color: white;
+            padding: 36px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .archetype-emoji { font-size: 3.5em; margin-bottom: 12px; }
+        .archetype-title { font-size: 1.8em; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.02em; }
+        .archetype-subtitle { font-size: 1.05em; opacity: 0.9; margin-bottom: 22px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: rgba(255,255,255,0.9); }
+
+        .confidence-bar-wrapper { margin: 0 auto; max-width: 280px; }
+        .confidence-label { font-size: 0.825em; opacity: 0.7; margin-bottom: 8px; }
+        .confidence-bar-track { background: rgba(255,255,255,0.2); height: 8px; border-radius: 4px; overflow: hidden; }
+        .confidence-bar-fill { background: var(--accent); height: 100%; border-radius: 4px; transition: width 1s ease; width: 0%; }
+        .confidence-pct { font-size: 1.2em; font-weight: 700; margin-top: 8px; color: var(--accent); }
+
+        /* Result sections */
+        .result-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 22px 26px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .result-section h3 {
+            color: var(--text);
+            margin-bottom: 14px;
+            font-size: 1em;
+            font-weight: 700;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .result-section p { color: var(--text-muted); line-height: 1.9; font-size: 0.95em; }
+
+        /* Signals */
+        .signals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        .signal-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .signal-header { display: flex; justify-content: space-between; margin-bottom: 8px; align-items: center; }
+        .signal-name { font-weight: 600; color: var(--text-muted); font-size: 0.85em; }
+        .signal-count { font-size: 1.25em; font-weight: 700; color: var(--accent); }
+        .signal-track { background: var(--surface2); height: 5px; border-radius: 3px; overflow: hidden; }
+        .signal-bar { background: var(--accent); height: 100%; border-radius: 3px; transition: width 1s ease; width: 0%; }
+        .signal-pct { font-size: 0.75em; color: var(--text-muted); margin-top: 5px; }
+
+        /* Top Archetypes */
+        .top-archetypes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+
+        .archetype-rank {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .archetype-rank.rank-1 { border-color: var(--accent); background: var(--accent-light); }
+        .rank-label { font-size: 0.72em; color: var(--text-muted); margin-bottom: 4px; }
+        .rank-emoji { font-size: 1.4em; }
+        .rank-name { font-size: 0.78em; color: var(--text); margin: 4px 0; font-weight: 600; }
+        .rank-score { font-size: 0.82em; color: var(--accent); font-weight: 700; }
+
+        /* Separator */
+        .upgrade-separator {
+            text-align: center;
+            margin: 28px 0 24px;
+            position: relative;
+        }
+
+        .upgrade-separator::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 0; right: 0;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .upgrade-separator span {
+            background: var(--bg);
+            position: relative;
+            padding: 0 16px;
+            color: var(--text-muted);
+            font-size: 0.8em;
+            letter-spacing: 0.06em;
+        }
+
+        /* Plan Cards */
+        .plans-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .plan-card {
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 26px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .plan-card.queen { border-color: var(--accent); background: var(--accent-light); }
+        .plan-card.king { border-color: var(--king); background: var(--king-light); }
+
+        .plan-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.775em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.04em;
+        }
+
+        .queen .plan-badge { background: var(--accent); color: white; }
+        .king .plan-badge { background: var(--king); color: white; }
+
+        .plan-name { font-size: 1.6em; font-weight: 700; margin-bottom: 4px; }
+        .queen .plan-name { color: var(--accent-dark); }
+        .king .plan-name { color: var(--king); }
+
+        .plan-price { font-size: 1.3em; font-weight: 700; color: var(--text); margin: 8px 0 16px; }
+
+        .plan-features {
+            text-align: right;
+            font-size: 0.875em;
+            color: var(--text-muted);
+            line-height: 2.1;
+            margin-bottom: 18px;
+        }
+
+        .plan-features li { list-style: none; display: flex; align-items: flex-start; gap: 8px; }
+        .plan-features li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+        .king .plan-features li::before { color: var(--king); }
+
+        /* Preview blur */
+        .queen-preview {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .queen-preview-text {
+            filter: blur(5px);
+            user-select: none;
+            pointer-events: none;
+            line-height: 2;
+            color: var(--text-muted);
+            font-size: 0.9em;
+        }
+
+        .queen-preview-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(250,249,246,0.75);
+            border-radius: 12px;
+            backdrop-filter: blur(2px);
+        }
+
+        .queen-preview-overlay p { font-weight: 600; color: var(--accent); font-size: 0.9em; margin-top: 8px; }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px;
+            max-width: 460px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.2s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .modal-icon { font-size: 2.5em; margin-bottom: 12px; }
+        .modal-content h2 { margin-bottom: 8px; font-size: 1.4em; font-weight: 700; color: var(--text); }
+        .modal-content p { color: var(--text-muted); margin: 8px 0; line-height: 1.7; font-size: 0.9em; }
+        .modal-price { font-size: 1.8em; font-weight: 700; color: var(--accent); margin: 12px 0; }
+        .king-modal .modal-price { color: var(--king); }
+        .modal-divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
+
+        .modal-features {
+            text-align: right;
+            margin: 12px 0;
+            font-size: 0.875em;
+            color: var(--text-muted);
+            line-height: 2.1;
+        }
+
+        .modal-features li { list-style: none; display: flex; align-items: flex-start; gap: 8px; }
+        .modal-features li::before { content: "✓"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+        .king-modal .modal-features li::before { color: var(--king); }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 20px 36px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--surface);
+        }
+
+        .footer-left { font-size: 0.8em; color: var(--text-muted); }
+        .footer-links { display: flex; gap: 16px; }
+        .footer-links a {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex; align-items: center; gap: 5px;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--accent); }
+
+        /* Large Modal */
+        .modal-large {
+            max-width: 680px;
+            padding: 0;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 24px 28px 20px;
+            border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .queen-header { background: var(--accent-light); }
+        .king-header { background: var(--king-light); }
+
+        .modal-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-header h2 {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--text);
+            margin: 6px 0 4px;
+        }
+
+        .modal-badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .queen-badge { background: var(--accent); color: white; }
+        .king-badge { background: var(--king); color: white; }
+
+        .modal-price { font-size: 1.4em; font-weight: 700; color: var(--accent); }
+        .king-price { color: var(--king); }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover { background: var(--surface2); color: var(--text); }
+
+        .modal-body {
+            overflow-y: auto;
+            padding: 24px 28px;
+            flex: 1;
+        }
+
+        .modal-footer {
+            padding: 20px 28px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+            flex-shrink: 0;
+        }
+
+        .modal-note {
+            font-size: 0.82em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        /* Premium Content Sections */
+        .premium-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 14px;
+        }
+
+        .premium-section-title {
+            font-size: 0.875em;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .premium-section p {
+            color: var(--text-muted);
+            line-height: 1.9;
+            font-size: 0.9em;
+        }
+
+        .strength-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-right: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            font-size: 0.875em;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .king-modal .strength-item { border-right-color: var(--king); }
+
+        .opportunity-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            font-size: 0.875em;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .email-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.875em;
+            color: var(--text-muted);
+        }
+
+        .email-item:last-child { border-bottom: none; }
+
+        .email-num {
+            background: var(--accent);
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75em;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .king-modal .email-num { background: var(--king); }
+
+
+        /* Ikigai Grid */
+        .ikigai-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 4px;
+        }
+        .ikigai-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+        .ikigai-label {
+            font-size: 0.78em;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .ikigai-en {
+            font-size: 0.72em;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+        }
+        .ikigai-track {
+            background: var(--surface2);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+        .ikigai-bar {
+            height: 100%;
+            border-radius: 3px;
+            transition: width 1s ease;
+            width: 0%;
+        }
+        .ik-passion    { background: #e05f9e; }
+        .ik-mission    { background: #5f9ee0; }
+        .ik-profession { background: #5fe09a; }
+        .ik-vocation   { background: #e09a5f; }
+        .ikigai-pct { font-size: 1.1em; font-weight: 700; margin-top: 2px; }
+        .ik-passion-txt    { color: #e05f9e; }
+        .ik-mission-txt    { color: #5f9ee0; }
+        .ik-profession-txt { color: #5fe09a; }
+        .ik-vocation-txt   { color: #e09a5f; }
+
+        /* Icon Buttons */
+        .icon-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 6px 10px;
+            cursor: pointer;
+            color: var(--text-muted);
+            display: flex; align-items: center; gap: 4px;
+            font-size: 0.8em;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover { background: var(--surface2); color: var(--text); }
+
+        /* ===== DARK MODE ===== */
+        body.dark {
+            --bg: #1A1816;
+            --surface: #211F1C;
+            --surface2: #2A2825;
+            --accent: #D97757;
+            --accent-dark: #C4613D;
+            --accent-light: #2A1F1A;
+            --text: #F0EDE8;
+            --text-muted: #8A857C;
+            --border: #332F2A;
+            --white: #1A1816;
+            --king: #C17F24;
+            --king-light: #221A0E;
+            --green: #4CAF84;
+            --green-light: #111D16;
+        }
+
+        body.dark .archetype-hero { background: #0F0E0C; }
+        body.dark .queen-preview-overlay { background: rgba(26,24,22,0.8); }
+        body.dark .modal-content { background: var(--surface); }
+
+        /* Benefit list in modal */
+        .benefit-hero {
+            background: var(--accent-light);
+            border-radius: 10px;
+            padding: 16px 18px;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        .benefit-hero span { font-size: 1.3em; }
+        .king-hero { background: var(--king-light); color: var(--king); }
+        .benefit-intro { color: var(--text-muted); font-size: 0.9em; margin-bottom: 14px; text-align: center; }
+        .benefit-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 16px;
+        }
+        .benefit-list li {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9em;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .benefit-list li:last-child { border-bottom: none; }
+        .king-list li:last-child {
+            background: var(--king-light);
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--king);
+            margin-top: 6px;
+            border: none;
+        }
+        .benefit-note {
+            background: var(--surface);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 0.82em;
+            color: var(--text-muted);
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .content { padding: 20px; }
+            .header { padding: 20px; }
+            .header-top { flex-direction: column; gap: 12px; align-items: flex-start; }
+            .home-grid { grid-template-columns: 1fr; }
+            .path-selector { grid-template-columns: 1fr; }
+            .signals-grid { grid-template-columns: 1fr; }
+            .top-archetypes { grid-template-columns: 1fr; }
+            .plans-row { grid-template-columns: 1fr; }
+            .archetype-title { font-size: 1.4em; }
+            .footer { flex-direction: column; gap: 10px; text-align: center; }
+            .header-links { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="header-top">
+            <div class="header-brand">
+                <div class="header-logo">IK</div>
+                <div>
+                    <div class="header-name">پیمان اکبری | Peyman Akbari</div>
+                    <div style="font-size:0.75em;color:var(--text-muted);">استراتژیست برند · Brand Strategist</div>
+                </div>
+            </div>
+            <div class="header-links">
+                <a href="https://instagram.com/peyman.pishro" target="_blank">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    @peyman.pishro
+                </a>
+                <a href="mailto:peyman.akbari65@gmail.com">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    ایمیل
+                </a>
+                <button class="icon-btn" onclick="toggleLang()" id="langBtn" title="تغییر زبان">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    <span id="langLabel">EN</span>
+                </button>
+                <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="تغییر تم">
+                    <svg id="sunIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="header-main">
+            <h1>✦ IKIGAI BRAND TEST 2025</h1>
+            <p data-fa="آزمون ایکیگای و آرکتایپ برند — ۲۸ سوال، ۱۲ آرکتایپ، ۱۰ دقیقه" data-en="Ikigai Brand Archetype Quiz — 28 questions, 12 archetypes, 10 minutes">آزمون ایکیگای و آرکتایپ برند — ۲۸ سوال، ۱۲ آرکتایپ، ۱۰ دقیقه</p>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <!-- Home Page -->
+        <div class="page active" id="homePage">
+            <h2 style="margin:30px 0;text-align:center;color:var(--accent);" data-fa="برند شما یک هویت دارد" data-en="Your Brand Has an Identity">برند شما یک هویت دارد</h2>
+            <p style="text-align:center;color:var(--text-muted);font-size:1em;margin-bottom:30px;" data-fa="در ۱۰ دقیقه آرکتایپ برند و ایکیگای خود را کشف کنید" data-en="Discover your brand archetype and Ikigai in 10 minutes">
+                در ۱۰ دقیقه آرکتایپ برند و ایکیگای خود را کشف کنید
+            </p>
+            <div class="home-grid">
+                <div class="stat-card"><div class="number">۲۸</div><div class="label">سوال عمیق</div></div>
+                <div class="stat-card"><div class="number">۱۲</div><div class="label">آرکتایپ</div></div>
+                <div class="stat-card"><div class="number">۱۰</div><div class="label">دقیقه</div></div>
+                <div class="stat-card"><div class="number">۱۰۰%</div><div class="label">رایگان</div></div>
+            </div>
+            <div style="text-align:center;margin:40px 0;">
+                <button class="btn btn-primary" onclick="goToEmailPage()" style="font-size:1em;padding:13px 36px;" data-fa="شروع آزمون ← START QUIZ" data-en="Start Quiz →">
+                    شروع آزمون ← START QUIZ
+                </button>
+            </div>
+        </div>
+
+        <!-- Email Capture Page -->
+        <div class="page" id="emailPage">
+            <div style="max-width:480px;margin:0 auto;padding:20px 0;">
+                <div style="text-align:center;margin-bottom:32px;">
+                    <div style="font-size:2.5em;margin-bottom:12px;">✦</div>
+                    <h2 style="color:var(--text);font-size:1.4em;font-weight:700;margin-bottom:8px;" data-fa="نتیجه آزمون به ایمیل شما ارسال می‌شود" data-en="Your results will be sent to your email">نتیجه آزمون به ایمیل شما ارسال می‌شود</h2>
+                    <p style="color:var(--text-muted);font-size:0.9em;" data-fa="ایمیل وارد کنید تا نتیجه کامل برای شما بفرستیم — بدون اسپم" data-en="Enter your email to receive full results — no spam">ایمیل وارد کنید تا نتیجه کامل برای شما بفرستیم — بدون اسپم</p>
+                </div>
+
+                <!-- Google One Tap -->
+                <div id="googleOneTapBtn" style="margin-bottom:16px;display:flex;justify-content:center;"></div>
+
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+                    <div style="flex:1;height:1px;background:var(--border);"></div>
+                    <span style="color:var(--text-muted);font-size:0.8em;" data-fa="یا با ایمیل" data-en="or with email">یا با ایمیل</span>
+                    <div style="flex:1;height:1px;background:var(--border);"></div>
+                </div>
+
+                <div style="display:grid;gap:12px;margin-bottom:20px;">
+                    <div>
+                        <label style="display:block;font-size:0.82em;color:var(--text-muted);margin-bottom:6px;" data-fa="نام شما" data-en="Your name">نام شما</label>
+                        <input type="text" id="userNameInput" placeholder="مثلاً: علی رضایی" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:0.95em;outline:none;" />
+                    </div>
+                    <div>
+                        <label style="display:block;font-size:0.82em;color:var(--text-muted);margin-bottom:6px;" data-fa="ایمیل شما" data-en="Your email">ایمیل شما</label>
+                        <input type="email" id="userEmailInput" placeholder="example@gmail.com" dir="ltr" style="width:100%;padding:12px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:0.95em;outline:none;" />
+                        <div id="emailError" style="color:#e05050;font-size:0.8em;margin-top:5px;display:none;">ایمیل معتبر وارد کنید</div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="submitEmail()" style="width:100%;padding:14px;font-size:1em;" data-fa="شروع آزمون ←" data-en="Start Quiz →">شروع آزمون ←</button>
+
+                <p style="text-align:center;color:var(--text-muted);font-size:0.78em;margin-top:14px;" data-fa="اطلاعات شما امن است و هرگز به اشتراک گذاشته نمی‌شود." data-en="Your data is secure and never shared.">اطلاعات شما امن است و هرگز به اشتراک گذاشته نمی‌شود.</p>
+            </div>
+        </div>
+
+        <!-- Path Selection -->
+        <div class="page" id="pathPage">
+            <h2 style="margin:30px 0;text-align:center;color:var(--accent);" data-fa="مسیر خود را انتخاب کنید" data-en="Choose Your Path">مسیر خود را انتخاب کنید</h2>
+            <p style="text-align:center;color:var(--text-muted);margin-bottom:30px;" data-fa="هر دو مسیر از روش‌شناسی ایکیگای استفاده می‌کنند" data-en="Both paths use the Ikigai methodology">هر دو مسیر از روش‌شناسی ایکیگای استفاده می‌کنند</p>
+            <div class="path-selector">
+                <div class="path-card" onclick="selectPath('personal', event)">
+                    <div class="path-emoji">👤</div>
+                    <div class="path-name" data-fa="برند شخصی" data-en="Personal Brand">برند شخصی</div>
+                    <div class="path-desc" data-fa="فریلنسرها، کوچ‌ها، متخصصان مستقل" data-en="Freelancers, coaches, independents">فریلنسرها، کوچ‌ها، متخصصان مستقل</div>
+                </div>
+                <div class="path-card" onclick="selectPath('business', event)">
+                    <div class="path-emoji">🏢</div>
+                    <div class="path-name" data-fa="برند تجاری" data-en="Business Brand">برند تجاری</div>
+                    <div class="path-desc" data-fa="صاحبان کسب‌وکار، استارتاپ‌ها" data-en="Business owners, startups">صاحبان کسب‌وکار، استارتاپ‌ها</div>
+                </div>
+            </div>
+            <div style="text-align:center;margin:30px 0;">
+                <button class="btn btn-secondary" onclick="goToHome()">بازگشت</button>
+            </div>
+        </div>
+
+        <!-- Quiz Page -->
+        <div class="page" id="quizPage">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="question-container">
+                <div class="question-header">
+                    <div class="question-number" id="questionNumber"></div>
+                    <div class="question-text" id="questionText"></div>
+                </div>
+                <div class="answers" id="answersContainer"></div>
+            </div>
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn">← قبلی</button>
+                <button class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">بعدی →</button>
+            </div>
+        </div>
+
+        <!-- Results Page -->
+        <div class="page" id="resultsPage">
+
+            <!-- Hero Archetype Card -->
+            <div class="archetype-hero">
+                <div class="archetype-emoji" id="archetypeEmoji"></div>
+                <div class="archetype-title" id="archetypeTitle"></div>
+                <div class="archetype-subtitle" id="archetypeSubtitle"></div>
+                <div class="confidence-bar-wrapper">
+                    <div class="confidence-label">شفافیت هویت برند</div>
+                    <div class="confidence-bar-track">
+                        <div class="confidence-bar-fill" id="confidenceBarFill"></div>
+                    </div>
+                    <div class="confidence-pct" id="confidencePct"></div>
+                </div>
+            </div>
+
+            <!-- FREE Narrative -->
+            <div class="result-section">
+                <h3 data-fa="🎯 تحلیل آرکتایپ برند شما (FREE)" data-en="🎯 Your Brand Archetype Analysis (FREE)">🎯 تحلیل آرکتایپ برند شما (FREE)</h3>
+                <p id="narrativeText"></p>
+            </div>
+
+            <!-- Signal Breakdown -->
+            <div class="result-section">
+                <h3 data-fa="📊 سیگنال‌های برند شما" data-en="📊 Your Brand Signals">📊 سیگنال‌های برند شما</h3>
+                <div class="signals-grid" id="signalsGrid"></div>
+            </div>
+
+            <!-- Ikigai Analysis -->
+            <div class="result-section">
+                <h3>🌟 تحلیل ایکیگای برند شما</h3>
+                <div class="ikigai-grid" id="ikigaiGrid"></div>
+                <p style="color:var(--text-muted);font-size:0.82em;margin-top:12px;text-align:center;">ایکیگای برند = تقاطع اشتیاق، مأموریت، تخصص و حرفه شما</p>
+            </div>
+
+            <!-- Top 3 Archetypes -->
+            <div class="result-section">
+                <h3 data-fa="🏆 رتبه‌بندی آرکتایپ‌های برتر شما" data-en="🏆 Your Top Archetypes">🏆 رتبه‌بندی آرکتایپ‌های برتر شما</h3>
+                <div class="top-archetypes" id="topArchetypes"></div>
+                <p style="color:var(--text-muted);font-size:0.82em;margin-top:10px;" data-fa="آرکتایپ اول برند اصلی شماست. آرکتایپ‌های دوم و سوم جنبه‌های ثانویه برند را نشان می‌دهند." data-en="Your #1 archetype is your core brand. #2 and #3 show secondary brand dimensions.">آرکتایپ اول برند اصلی شماست. آرکتایپ‌های دوم و سوم جنبه‌های ثانویه برند را نشان می‌دهند.</p>
+            </div>
+
+            <!-- QUEEN Preview Section -->
+            <div class="upgrade-separator"><span data-fa="✦ محتوای پریمیوم ✦" data-en="✦ Premium Content ✦">✦ محتوای پریمیوم ✦</span></div>
+
+            <div class="queen-preview">
+                <div class="queen-preview-text" id="queenPreviewText">
+                    نقاط قوت رقابتی شما در این آرکتایپ شامل سه عامل کلیدی است که رقبا نمی‌توانند به راحتی تقلید کنند. اول، هویت منحصربه‌فرد شما که ریشه در ارزش‌های عمیق شخصی دارد. دوم، توانایی ایجاد ارتباط احساسی با مخاطب هدف. سوم، موقعیت‌یابی استراتژیک در بازار که فضای آزاد برای رشد ایجاد می‌کند. برای درآمدزایی از این آرکتایپ، استراتژی محتوا باید بر پایه روایت شخصی و اثبات تخصص باشد. ایمیل سکوانس چهار هفته‌ای شما شامل معرفی هویت، اثبات ارزش، ایجاد اعتماد، و دعوت به اقدام خواهد بود. نقاط قابل بهبود شما در زمینه سیستم‌سازی و مقیاس‌پذیری برند است که با برنامه مشخص قابل حل است.
+                </div>
+                <div class="queen-preview-overlay">
+                    <div style="font-size:2em;">🔒</div>
+                    <p data-fa="محتوای کامل QUEEN — پس از خرید باز می‌شود" data-en="Full QUEEN content — unlocks after purchase">محتوای کامل QUEEN — پس از خرید باز می‌شود</p>
+                </div>
+            </div>
+
+            <!-- Plans -->
+            <div class="plans-row">
+                <!-- QUEEN -->
+                <div class="plan-card queen">
+                    <div class="plan-badge">QUEEN 👑</div>
+                    <div class="plan-name">QUEEN</div>
+                    <div class="plan-price">۲۹۹,۰۰۰ تومان</div>
+                    <ul class="plan-features">
+                        <li>روایت عمیق ۵ پاراگراف</li>
+                        <li>۳ نقطه قوت رقابتی</li>
+                        <li>تحلیل نقاط ضعف + راه‌حل</li>
+                        <li>تمرکز استراتژیک</li>
+                        <li>ایمیل سکوانس ۴ هفته‌ای</li>
+                        <li>راهنمای درآمدزایی</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%;padding:14px;" onclick="openPlanModal('queen')">
+                        خرید QUEEN →
+                    </button>
+                </div>
+
+                <!-- KING -->
+                <div class="plan-card king">
+                    <div class="plan-badge">KING 🔥</div>
+                    <div class="plan-name">KING</div>
+                    <div class="plan-price">۵۹۹,۰۰۰ تومان</div>
+                    <ul class="plan-features">
+                        <li>همه موارد QUEEN +</li>
+                        <li>تحلیل سیگنال‌ها (عمیق)</li>
+                        <li>مرحله برند شما</li>
+                        <li>آمادگی درآمدزایی</li>
+                        <li>۳ فرصت ۹۰ روزه</li>
+                        <li>جلسه ۴۵ دقیقه ۱:۱</li>
+                        <li>رزرو جلسه مشاوره</li>
+                    </ul>
+                    <button class="btn btn-king" style="width:100%;padding:14px;" onclick="openPlanModal('king')">
+                        خرید KING →
+                    </button>
+                </div>
+            </div>
+
+            <div style="text-align:center;margin:20px 0 10px;">
+                <button class="btn btn-secondary" onclick="goToHome()" data-fa="شروع دوباره" data-en="Start Over">شروع دوباره</button>
+            </div>
+        </div>
+
+    </div><!-- /content -->
+
+    <div class="footer">
+        <div class="footer-left">
+            <span data-fa="© ۲۰۲۵ پیمان اکبری · استراتژیست برند" data-en="© 2025 Peyman Akbari · Brand Strategist">© ۲۰۲۵ پیمان اکبری · استراتژیست برند</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://instagram.com/peyman.pishro" target="_blank">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Instagram
+            </a>
+            <a href="mailto:peyman.akbari65@gmail.com">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                peyman.akbari65@gmail.com
+            </a>
+        </div>
+    </div>
+</div><!-- /container -->
+
+<!-- QUEEN Modal -->
+<div class="modal" id="queenModal">
+    <div class="modal-content modal-large">
+        <div class="modal-header queen-header">
+            <div class="modal-header-top">
+                <div>
+                    <div class="modal-badge queen-badge">QUEEN 👑</div>
+                    <h2>نتیجه اختصاصی برند شما</h2>
+                    <div class="modal-price">۲۹۹,۰۰۰ تومان</div>
+                </div>
+                <button class="modal-close" onclick="closeModal('queenModal')">✕</button>
+            </div>
+        </div>
+        <div class="modal-body" id="queenModalBody">
+            <div style="text-align:center;padding:40px;color:var(--text-muted);">در حال بارگذاری...</div>
+        </div>
+        <div class="modal-footer">
+            <p class="modal-note">پس از پرداخت، این گزارش کامل به واتساپ شما ارسال می‌شود</p>
+            <button class="btn btn-whatsapp" style="width:100%;padding:14px;font-size:1em;margin-bottom:10px;" onclick="buyViaWhatsApp('queen')">
+                💬 خرید از طریق واتساپ — ۲۹۹,۰۰۰ تومان
+            </button>
+            <button class="btn btn-secondary" style="width:100%;padding:11px;" onclick="closeModal('queenModal')">
+                بازگشت
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- KING Modal -->
+<div class="modal" id="kingModal">
+    <div class="modal-content modal-large king-modal">
+        <div class="modal-header king-header">
+            <div class="modal-header-top">
+                <div>
+                    <div class="modal-badge king-badge">KING 🔥</div>
+                    <h2>تحلیل پریمیوم + جلسه ۴۵ دقیقه</h2>
+                    <div class="modal-price king-price">۵۹۹,۰۰۰ تومان</div>
+                </div>
+                <button class="modal-close" onclick="closeModal('kingModal')">✕</button>
+            </div>
+        </div>
+        <div class="modal-body" id="kingModalBody">
+            <div style="text-align:center;padding:40px;color:var(--text-muted);">در حال بارگذاری...</div>
+        </div>
+        <div class="modal-footer">
+            <p class="modal-note">بعد از پرداخت، این گزارش + لینک رزرو جلسه به واتساپ ارسال می‌شود</p>
+            <button class="btn btn-king" style="width:100%;padding:14px;font-size:1em;margin-bottom:10px;" onclick="buyViaWhatsApp('king')">
+                💬 خرید از طریق واتساپ — ۵۹۹,۰۰۰ تومان
+            </button>
+            <button class="btn btn-secondary" style="width:100%;padding:11px;" onclick="closeModal('kingModal')">
+                بازگشت
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===== CONFIG — اینجا کلیدها را وارد کنید =====
+const CONFIG = {
+    // EmailJS — از emailjs.com بگیرید (رایگان)
+    emailjs: {
+        publicKey:   "YOUR_EMAILJS_PUBLIC_KEY",   // ← از EmailJS Dashboard
+        serviceId:   "service_v99750p",             // ← Email Service شما
+        templateId:  "YOUR_TEMPLATE_ID",           // ← Template ساخته‌شده
+    },
+    // Google One Tap — از console.cloud.google.com بگیرید
+    googleClientId: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+    // Google Apps Script — برای CRM در Google Sheets
+    sheetsWebhook: "YOUR_APPS_SCRIPT_WEB_APP_URL", // ← آدرس Apps Script
+    // ایمیل شما برای اطلاع‌رسانی ثبت‌نام جدید
+    adminEmail: "peyman.akbari65@gmail.com",
+};
+
+// ===== USER DATA =====
+let userData = { name: '', email: '' };
+
+// ===== EMAIL PAGE =====
+function goToEmailPage() { switchPage("emailPage"); }
+
+function submitEmail() {
+    const name  = document.getElementById('userNameInput').value.trim();
+    const email = document.getElementById('userEmailInput').value.trim();
+    const errEl = document.getElementById('emailError');
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.style.display = 'block';
+        return;
+    }
+    errEl.style.display = 'none';
+    userData.name  = name || 'کاربر عزیز';
+    userData.email = email;
+
+    // ذخیره در localStorage
+    localStorage.setItem('ikigai_user', JSON.stringify(userData));
+    goToPathSelection();
+}
+
+// ===== GOOGLE ONE TAP =====
+function initGoogleOneTap() {
+    if (!CONFIG.googleClientId || CONFIG.googleClientId.startsWith('YOUR_')) {
+        // Hide Google button if not configured
+        const el = document.getElementById('googleOneTapBtn');
+        if (el) el.style.display = 'none';
+        return;
+    }
+    try {
+        google.accounts.id.initialize({
+            client_id: CONFIG.googleClientId,
+            callback: handleGoogleLogin,
+            auto_select: false,
+            cancel_on_tap_outside: true
+        });
+        google.accounts.id.renderButton(
+            document.getElementById('googleOneTapBtn'),
+            { theme: 'outline', size: 'large', text: 'continue_with', locale: 'fa', width: 340 }
+        );
+    } catch(e) { console.warn('Google One Tap not available'); }
+}
+
+function handleGoogleLogin(response) {
+    try {
+        // decode JWT payload
+        const payload = JSON.parse(atob(response.credential.split('.')[1]));
+        userData.name  = payload.name  || payload.given_name || 'کاربر';
+        userData.email = payload.email || '';
+        document.getElementById('userNameInput').value  = userData.name;
+        document.getElementById('userEmailInput').value = userData.email;
+        if (userData.email) {
+            localStorage.setItem('ikigai_user', JSON.stringify(userData));
+            goToPathSelection();
+        }
+    } catch(e) { console.warn('Google login parse error', e); }
+}
+
+// ===== SEND RESULTS EMAIL =====
+// ===== ADMIN NOTIFICATION (to peyman.akbari65@gmail.com) =====
+async function sendAdminNotification(result) {
+    if (!CONFIG.emailjs.publicKey || CONFIG.emailjs.publicKey.startsWith('YOUR_')) return;
+    const data = archetypeData[result.archetype] || {};
+    try {
+        await emailjs.send(CONFIG.emailjs.serviceId, CONFIG.emailjs.templateId, {
+            to_name:        'پیمان اکبری',
+            to_email:       CONFIG.adminEmail,
+            user_name:      userData.name  || 'ناشناس',
+            user_email:     userData.email || '-',
+            archetype_name: data.name     || result.archetype,
+            archetype_emoji:data.emoji    || '✦',
+            archetype_sub:  data.subtitle || '',
+            confidence:     result.confidence + '%',
+            quiz_path:      result.path === 'business' ? 'برند تجاری' : 'برند فردی',
+            top2:           result.topArchetypes.slice(0,2).map(a=>(archetypeData[a.type]||{}).name||a.type).join(' / '),
+            narrative:      data.narrative || '',
+            strength_1:'', strength_2:'', strength_3:'', strategy:'',
+            email_1:'', email_2:'', email_3:'', email_4:'',
+            site_url: window.location.origin,
+        });
+    } catch(e) { console.warn('Admin notification failed', e); }
+}
+
+async function sendResultsEmail(result) {
+    if (!CONFIG.emailjs.publicKey || CONFIG.emailjs.publicKey.startsWith('YOUR_')) return;
+    if (!userData.email) return;
+    // Also notify admin
+    sendAdminNotification(result);
+
+    const data  = archetypeData[result.archetype];
+    const queen = queenContent[result.archetype];
+
+    try {
+        if (window.emailjs) emailjs.init({ publicKey: CONFIG.emailjs.publicKey });
+        await emailjs.send(CONFIG.emailjs.serviceId, CONFIG.emailjs.templateId, {
+            to_name:        userData.name,
+            to_email:       userData.email,
+            archetype_name: data ? data.name : result.archetype,
+            archetype_emoji:data ? data.emoji : '✦',
+            archetype_sub:  data ? data.subtitle : '',
+            confidence:     result.confidence + '%',
+            narrative:      data ? data.narrative : '',
+            strength_1:     queen ? queen.strengths[0].replace(/\*\*/g,'') : '',
+            strength_2:     queen ? queen.strengths[1].replace(/\*\*/g,'') : '',
+            strength_3:     queen ? queen.strengths[2].replace(/\*\*/g,'') : '',
+            strategy:       queen ? queen.strategy : '',
+            email_1:        queen ? queen.emails[0] : '',
+            email_2:        queen ? queen.emails[1] : '',
+            email_3:        queen ? queen.emails[2] : '',
+            email_4:        queen ? queen.emails[3] : '',
+            quiz_path:      result.path === 'business' ? 'برند تجاری' : 'برند فردی',
+            site_url:       window.location.origin,
+        });
+        console.log('✅ Results email sent');
+    } catch(e) { console.warn('Email send failed', e); }
+}
+
+// ===== SAVE TO GOOGLE SHEETS (CRM) =====
+async function saveToCRM(result) {
+    if (!CONFIG.sheetsWebhook || CONFIG.sheetsWebhook.startsWith('YOUR_')) return;
+    if (!userData.email) return;
+
+    const data = archetypeData[result.archetype];
+    const payload = {
+        timestamp:  new Date().toISOString(),
+        name:       userData.name,
+        email:      userData.email,
+        archetype:  data ? data.name : result.archetype,
+        confidence: result.confidence,
+        path:       result.path,
+        top2:       result.topArchetypes.slice(0,2).map(a => archetypeData[a.type]?.name || a.type).join(' / '),
+    };
+
+    try {
+        await fetch(CONFIG.sheetsWebhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+        console.log('✅ Saved to CRM');
+    } catch(e) { console.warn('CRM save failed', e); }
+}
+
+// ===== QUIZ DATA — ۲۸ سوال / ۱۲ آرکتایپ =====
+// هر گزینه مستقیماً به ۲ آرکتایپ امتیاز می‌دهد
+// archetypes: visionary, expert, problem_solver, market_leader, transformational,
+//             premium_creator, community_builder, strategic_operator,
+//             creative_innovator, mentor_guide, empowerer, authentic_storyteller
+
+const BANK = {
+    personal: [
+        // === هسته مرکزی (۱-۸) ===
+        {id:"q1",  text:"منبع اصلی انرژی شما در کار چیست؟",                           hint:"صادقانه‌ترین پاسخ را بنویسید.",       options:["خلق چشم‌انداز و آینده‌نگری","حل مسائل و نتیجه‌گیری عملی","یادگیری و انتقال دانش","ارتباط عمیق با انسان‌ها"],           signals:["visionary","problem_solver","mentor_guide","community_builder"]},
+        {id:"q2",  text:"بیشترین ارزشی که به دیگران می‌دهید چیست؟",                    hint:"واقعی‌ترین تأثیر را بنویسید.",        options:["الهام‌بخشی و چشم‌انداز تازه","دانش و راه‌حل تخصصی","احساس تعلق و قدرت","تجربه پریمیوم و متمایز"],                   signals:["visionary","expert","empowerer","premium_creator"]},
+        {id:"q3",  text:"اگر پول هدف نبود، باز هم ادامه می‌دادید؟",                   hint:"دلیل واقعی را توضیح دهید.",           options:["بله، عاشق ساختن چیزهای نو هستم","بله، انتقال دانش برایم معناداره","بله، تأثیر روی مردم مهم‌تر است","بله، هویتم با کارم گره خورده"], signals:["creative_innovator","mentor_guide","transformational","authentic_storyteller"]},
+        {id:"q4",  text:"در چه کاری زمان را فراموش می‌کنید؟",                         hint:"لحظه‌ای را که در flow بودید توصیف کنید.", options:["طراحی و خلق ایده‌های نو","تحلیل داده و استراتژی‌سازی","آموزش و هدایت دیگران","نوشتن داستان و روایت"],             signals:["creative_innovator","strategic_operator","mentor_guide","authentic_storyteller"]},
+        {id:"q5",  text:"کدام مهارت شما توسط دیگران بیشتر ستایش می‌شود؟",            hint:"بازخورد واقعی دیگران را بنویسید.",    options:["تفکر آینده‌نگر و ویژن","دقت و تخصص عمیق","توانایی الهام‌بخشی","ارتباط انسانی و صداقت"],                            signals:["visionary","expert","transformational","authentic_storyteller"]},
+        {id:"q6",  text:"چه تغییری می‌خواهید در دنیا ایجاد کنید؟",                    hint:"اثر ملموس و بلندمدت را بنویسید.",     options:["تغییر ذهنیت و بینش مردم","توانمندسازی و رشد دیگران","بهبود سیستم‌ها و کارایی","خلق تجربه‌های ارزشمند"],             signals:["transformational","empowerer","strategic_operator","creative_innovator"]},
+        {id:"q7",  text:"آیا کار شما پاسخگوی نیاز واقعی بازار است؟",                  hint:"واقع‌بینانه ارزیابی کنید.",           options:["بله، مسئله مشخصی را حل می‌کند","بله، برتری رقابتی داریم","بله، نیاز احساسی مخاطب را می‌فهمیم","بله، در حال کشف نیازهای آینده هستیم"], signals:["problem_solver","market_leader","community_builder","visionary"]},
+        {id:"q8",  text:"آیا از درآمد حاصل از کارتان راضی هستید؟",                    hint:"وضعیت واقعی را بنویسید.",             options:["نه، سیستم درآمدی باید بهتر شود","راضیم اما می‌خواهم مقیاس‌پذیر شود","درآمد ثانویه است، معنا مهم‌تر است","درآمد خوب است اما پریمیوم نیستم"], signals:["strategic_operator","market_leader","transformational","premium_creator"]},
+
+        // === شناسایی آرکتایپ (۹-۱۸) ===
+        {id:"q9",  text:"هنگام مواجهه با بحران، اولین واکنش شما چیست؟",               hint:"صادقانه واکنش طبیعی خود را بنویسید.", options:["تحلیل و پیدا کردن راه‌حل سیستمی","الهام‌بخشی به تیم برای عبور","ارتباط با افراد و پشتیبانی","دیدن فرصت در دل تغییر"],      signals:["strategic_operator","transformational","community_builder","creative_innovator"]},
+        {id:"q10", text:"دوست دارید مخاطب بعد از ارتباط با شما چه حسی داشته باشد؟",  hint:"عمیق‌ترین تأثیر مطلوب را بنویسید.",  options:["انگیزه و قدرت برای اقدام","اعتماد به تخصص و دانش","احساس تعلق و ارتباط انسانی","شگفتی از ایده‌های تازه"],            signals:["empowerer","expert","authentic_storyteller","creative_innovator"]},
+        {id:"q11", text:"بزرگترین نقطه قوت در ارتباطات شما چیست؟",                    hint:"یک مثال واقعی در ذهن داشته باشید.",  options:["صداقت و اصالت در بیان","دانش و استدلال منطقی","داستان‌سرایی جذاب","توانایی الهام‌بخشی"],                              signals:["authentic_storyteller","expert","creative_innovator","empowerer"]},
+        {id:"q12", text:"کدام کلمه برند شما را بهتر تعریف می‌کند؟",                    hint:"اولین کلمه‌ای که به ذهن می‌رسد.",    options:["نوآور","قابل اعتماد","تحول‌آفرین","قدرتمند و مسلط"],                                                                  signals:["creative_innovator","authentic_storyteller","transformational","market_leader"]},
+        {id:"q13", text:"رقبا شما را به چه چیزی می‌شناسند؟",                           hint:"از دید بیرونی فکر کنید.",             options:["پیشرو و ویژن‌ساز","کیفیت و دقت بالا","ارتباط قوی با مشتری","حل مسائل پیچیده"],                                          signals:["visionary","premium_creator","community_builder","problem_solver"]},
+        {id:"q14", text:"استایل بصری مورد علاقه شما چیست؟",                           hint:"سبکی که برندتان را تعریف می‌کند.",   options:["مینیمال و پریمیوم","جسور و نوآورانه","گرم و انسانی","حرفه‌ای و معتبر"],                                                  signals:["premium_creator","creative_innovator","authentic_storyteller","expert"]},
+        {id:"q15", text:"چه پیامی را می‌خواهید به دنیا مخابره کنید؟",                  hint:"یک جمله کوتاه و قدرتمند.",           options:["آینده‌ای بهتر ممکن است","من بهترین راه‌حل را دارم","با هم رشد می‌کنیم","کیفیت و اصالت فرق می‌سازد"],                    signals:["visionary","problem_solver","mentor_guide","premium_creator"]},
+        {id:"q16", text:"آیا به دنبال تغییر بازی هستید یا حفظ نظم؟",                  hint:"رویکرد واقعی خود را بنویسید.",       options:["تغییر کامل بازی","تغییر تدریجی و هوشمند","حفظ نظم با بهبود مستمر","ترکیب نوآوری و ثبات"],                             signals:["creative_innovator","transformational","strategic_operator","market_leader"]},
+        {id:"q17", text:"ترجیح می‌دهید با چه نوع مخاطبی کار کنید؟",                   hint:"بهترین مشتری خود را توصیف کنید.",   options:["کسانی که به دنبال تحول هستند","متخصصانی که دنبال عمق هستند","کارآفرینانی که می‌خواهند رشد کنند","افرادی که دنبال جامعه هستند"], signals:["empowerer","expert","market_leader","community_builder"]},
+        {id:"q18", text:"ارزش بنیادین کسب‌وکار شما چیست؟",                            hint:"عمیق‌ترین دلیل وجود برندتان.",       options:["نوآوری و خلاقیت","اعتبار و تخصص","اثرگذاری انسانی","کارایی و نتیجه"],                                                    signals:["creative_innovator","expert","empowerer","problem_solver"]},
+
+        // === عملیاتی و استراتژیک (۱۹-۲۸) ===
+        {id:"q19", text:"مدل درآمدی اصلی شما چیست؟",                                  hint:"مدل فعلی یا ایده‌آل را بنویسید.",    options:["مشاوره یا خدمات تخصصی","محصول یا دوره آموزشی","عضویت یا جامعه","پروژه یا قرارداد بزرگ"],                               signals:["expert","mentor_guide","community_builder","market_leader"]},
+        {id:"q20", text:"چگونه به کیفیت خروجی نظارت می‌کنید؟",                        hint:"روش واقعی خود را توصیف کنید.",       options:["سیستم چک‌لیست و فرآیند دقیق","بازخورد مستقیم از مشتری","معیارهای شخصی و استانداردهای خودم","نتایج کمی و معیار ROI"],   signals:["strategic_operator","empowerer","premium_creator","market_leader"]},
+        {id:"q21", text:"نقش شما در تیم یا پروژه چیست؟",                              hint:"نقش طبیعی و غالب خود را بنویسید.",  options:["ویژن‌ساز و الهام‌بخش","متخصص و مرجع","هماهنگ‌کننده و ارتباط‌ساز","مجری و سیستم‌ساز"],                                    signals:["visionary","expert","mentor_guide","strategic_operator"]},
+        {id:"q22", text:"برای رشد برند چه اولویتی دارید؟",                            hint:"اولویت واقعی، نه ایده‌آل.",          options:["تقویت هویت و داستان","گسترش تخصص و اعتبار","ساخت جامعه و روابط","بهینه‌سازی سیستم و فرآیند"],                          signals:["authentic_storyteller","expert","community_builder","strategic_operator"]},
+        {id:"q23", text:"چگونه بازخورد مشتری را مدیریت می‌کنید؟",                     hint:"رویکرد واقعی خود را بنویسید.",       options:["سیستم جمع‌آوری و تحلیل منظم","مکالمه مستقیم و شخصی","تبدیل به محتوا و آموزش","اصلاح فوری محصول/خدمت"],              signals:["strategic_operator","authentic_storyteller","mentor_guide","problem_solver"]},
+        {id:"q24", text:"بزرگترین مانع شما برای مقیاس‌پذیری چیست؟",                  hint:"مانع واقعی را بدون کلی‌گویی بنویسید.", options:["نبود سیستم و فرآیند","کمبود تیم و منابع","ضعف در بازاریابی و روایت","ترس از از دست دادن کیفیت"],                     signals:["strategic_operator","market_leader","authentic_storyteller","premium_creator"]},
+        {id:"q25", text:"تکنولوژی چه نقشی در کار شما دارد؟",                          hint:"نقش فعلی و آینده را توضیح دهید.",    options:["ابزار اتوماسیون و رشد","بستر خلاقیت و نوآوری","کانال ارتباط با مخاطب","تقویت‌کننده تخصص"],                             signals:["strategic_operator","creative_innovator","community_builder","expert"]},
+        {id:"q26", text:"چگونه بین کار و زندگی تعادل برقرار می‌کنید؟",               hint:"صادقانه وضعیت واقعی را بنویسید.",   options:["مرزهای مشخص و سیستمی","ادغام کار و زندگی با معنا","انعطاف و خودآگاهی","تمرکز بر اولویت‌های اصلی"],                      signals:["strategic_operator","authentic_storyteller","mentor_guide","visionary"]},
+        {id:"q27", text:"چشم‌انداز ۵ سال آینده شما چیست؟",                            hint:"جایگاه واقعی مطلوب، نه رویا.",       options:["رهبر فکری شناخته‌شده در حوزه‌ام","ساختن یک برند بزرگ و پایدار","تأثیر عمیق روی جامعه","ایجاد سیستمی که بدون من کار کند"], signals:["visionary","market_leader","transformational","strategic_operator"]},
+        {id:"q28", text:"برای یادگیری مستمر چه برنامه‌ای دارید؟",                     hint:"برنامه عملی، نه آرزو.",              options:["مطالعه عمیق و تخصصی منظم","آزمایش و یادگیری از شکست","یادگیری از جامعه و دیگران","مشاوره با متخصصان برتر"],            signals:["expert","creative_innovator","community_builder","market_leader"]}
+    ],
+    business: [] // business همان سوال‌های personal را استفاده می‌کند
+};
+
+// هر دو مسیر از همان ۲۸ سوال استفاده می‌کنند
+function getQuestions() { return BANK.personal; }
+
+// ===== ARCHETYPE DATA — ۱۲ آرکتایپ =====
+const archetypeData = {
+    visionary: {
+        emoji: "🌟", name: "چشم‌اندازساز", subtitle: "Visionary",
+        narrative: "شما آینده را می‌بینید — جایی که دیگران فقط حال را می‌بینند. برند شما بر پایه یک چشم‌انداز بزرگ ساخته شده و مخاطب شما کسانی هستند که این چشم‌انداز را باور می‌کنند. بزرگ‌ترین مزیت شما توانایی الهام‌بخشی و جهت‌دهی به بازار است — نه فقط دنبال کردن آن. اما چشم‌انداز بدون اجرا، رویاپردازی است. باید سیستمی برای تبدیل ویژن به نتیجه بسازید."
+    },
+    expert: {
+        emoji: "🎓", name: "مرجع متخصص", subtitle: "Expert Authority",
+        narrative: "برند شما بر پایه تخصص عمیق و اعتبار ساخته شده. مخاطبان اول به شما فکر می‌کنند — چون می‌دانند پاسخ درست را دارید. این قوی‌ترین جایگاه در بازار است: «مرجع». عمق دانش شما خندقی می‌سازد که رقبا نمی‌توانند از آن عبور کنند. اما بدون روایت انسانی، برند شما سرد و دور به نظر می‌رسد. باید «انسان» پشت «متخصص» را هم نشان دهید."
+    },
+    problem_solver: {
+        emoji: "🔧", name: "حل‌گر مسئله", subtitle: "Problem Solver",
+        narrative: "مشتری وقتی مشکل دارد، به شما فکر می‌کند. این ساده‌ترین و قوی‌ترین ارزش‌پیشنهادی در بازار است. برند شما بر پایه نتیجه ملموس ساخته شده — نه حرف، بلکه حل. بزرگ‌ترین مزیت شما ارزش عملی و مستقیم است که مستقیماً به درآمد تبدیل می‌شود. اما بدون هویت متمایز، ممکن است در رقابت قیمتی گیر کنید. «چرا شما، نه دیگری» باید پاسخ روشنی داشته باشد."
+    },
+    market_leader: {
+        emoji: "📈", name: "رهبر بازار", subtitle: "Market Leader",
+        narrative: "شما با ذهنیت رهبر بازار فکر می‌کنید — رشد، نفوذ و سهم بازار برای شما یک سیستم است، نه شانس. برند شما ظرفیت تبدیل شدن به یک بازیگر اصلی در حوزه خود را دارد. نقطه قوت شما تصمیم‌گیری استراتژیک و تمرکز بر نتیجه است. اما رهبری بازار بدون ارتباط انسانی، فقط قدرت است — نه برند. مخاطبان برند می‌خرند، نه فقط محصول."
+    },
+    transformational: {
+        emoji: "🔥", name: "تحول‌آفرین", subtitle: "Transformational",
+        narrative: "مردم بعد از تعامل با شما فرق می‌کنند — این عمیق‌ترین ارزشی است که یک برند می‌تواند بیافریند. برند شما تغییر ایجاد می‌کند: در ذهن، در رفتار، در زندگی. مخاطبان شما نه محصول، بلکه یک مسیر تحول می‌خرند. بزرگ‌ترین مزیت شما اثر ماندگار است. اما تحول را نمی‌توان به همه فروخت — باید مخاطب آماده تغییر را پیدا کنید."
+    },
+    premium_creator: {
+        emoji: "💎", name: "خالق پریمیوم", subtitle: "Premium Creator",
+        narrative: "کیفیت، انحصار و تجربه متمایز — اینها ستون‌های برند شما هستند. مشتریان شما می‌دانند گزینه‌های ارزان‌تر وجود دارد و آگاهانه شما را انتخاب می‌کنند. این قوی‌ترین نوع وفاداری است. بزرگ‌ترین مزیت شما حاشیه سود بالا و مشتریان با کیفیت است. اما پریمیوم بودن یک شرط دارد: ثبات مطلق. یک نقطه ضعف کافی است که جایگاه را آسیب بزند."
+    },
+    community_builder: {
+        emoji: "🤝", name: "جامعه‌ساز", subtitle: "Community Builder",
+        narrative: "برند شما «خانه» می‌سازد — جایی که مردم احساس تعلق می‌کنند. مخاطبان شما نه فقط مشتری، بلکه عضو هستند. و عضویت وفادارترین نوع رابطه تجاری است. بزرگ‌ترین مزیت شما بازاریابی ارگانیک از طریق جامعه و درآمد مکرر از طریق عضویت است. اما جامعه بدون ساختار، آشوب می‌شود. Ritual‌های ثابت و سیستم نگهداری عضو ضروری است."
+    },
+    strategic_operator: {
+        emoji: "⚙️", name: "اپراتور استراتژیک", subtitle: "Strategic Operator",
+        narrative: "شما ساختار می‌بینید جایی که دیگران فقط فرصت می‌بینند. برند شما بر پایه سیستم، نظم و عملیات دقیق ساخته شده. بزرگ‌ترین مزیت شما توانایی ساخت ماشین رشد پایدار است — برندی که حتی در غیاب شما کار می‌کند. اما سیستم‌های خشک بدون گرمای انسانی، مخاطب را خسته می‌کند. باید «چرا» پشت سیستم را روایت کنید."
+    },
+    creative_innovator: {
+        emoji: "✨", name: "خلاق نوآور", subtitle: "Creative Innovator",
+        narrative: "شما مسائل را از زاویه‌ای می‌بینید که دیگران نمی‌بینند — و این ارزشمندترین نوع تفکر در بازار امروز است. برند شما بر پایه خلاقیت و نوآوری ساخته شده. مخاطبان شما به دنبال چیزی هستند که قبلاً ندیده‌اند. بزرگ‌ترین مزیت شما تمایز ذاتی است. اما خلاقیت بدون ساختار، پراکندگی است. باید نوآوری را در یک چارچوب قابل تکرار قرار دهید."
+    },
+    mentor_guide: {
+        emoji: "🧭", name: "مربی / راهنما", subtitle: "Mentor & Guide",
+        narrative: "شما مسیر را نشان می‌دهید — نه فقط اطلاعات می‌دهید. تفاوت بین «معلم» و «مربی» در اینجاست: معلم دانش می‌دهد، مربی رشد می‌سازد. برند شما در جایگاه راهنمایی قرار دارد که مخاطب برای تصمیم‌های مهم به آن مراجعه می‌کند. بزرگ‌ترین مزیت شما اعتماد عمیق مخاطب است. اما باید بدانید مربیگری یک به یک، سقف درآمدی دارد — باید سیستم مقیاس‌پذیر بسازید."
+    },
+    empowerer: {
+        emoji: "⚡", name: "توانمندساز", subtitle: "Empowerer",
+        narrative: "برند شما مردم را قوی‌تر می‌کند — نه وابسته‌تر. شما الهام و ابزار می‌دهید تا مخاطب مسیر خودش را طی کند. این نادرترین و ارزشمندترین نوع ارزش‌پیشنهادی است. مخاطبانی که از شما قدرت گرفته‌اند، بهترین سفیران برند شما هستند. بزرگ‌ترین مزیت شما اثر تکاثری است — یک نفر توانمند می‌شود و ده نفر دیگر را توانمند می‌کند. اما باید نتایج ملموس را مستندسازی کنید."
+    },
+    authentic_storyteller: {
+        emoji: "📖", name: "راوی اصالت", subtitle: "Authentic Storyteller",
+        narrative: "شما با صداقت و شفافیت ارتباط برقرار می‌کنید — و در دنیایی که همه در حال اجرا هستند، این نادرترین کالاست. برند شما بر پایه اصالت، انسانیت و داستان واقعی ساخته شده. مخاطبان شما نه فقط محصول، بلکه «شما» را می‌خرند. بزرگ‌ترین مزیت شما وفاداری عمیق است — چون مخاطب با هویت واقعی شما ارتباط دارد. اما اصالت باید با استراتژی همراه باشد — بدون برنامه، فقط محبوبیت می‌سازد، نه کسب‌وکار."
+    }
+};
+
+const queenContent = {
+    visionary: {
+        narrative: `شما برند مأموریت‌محور هستید — و این نادرترین نوع برند در بازار ایران است.\n\nبرند شما از جایی عمیق‌تر از محصول شروع می‌شود. مخاطب شما نه فقط چیزی می‌خرد، بلکه به یک «چرا» وصل می‌شود. این همان چیزی است که برندهای بزرگ جهان را ماندگار کرده — و شما این پایه را دارید.\n\nانرژی هویتی بالای شما به این معناست که هر محتوا، هر پست، هر گفتگو — وقتی از جایی اصیل بیاید — می‌تواند موج بسازد. مخاطب‌های شما کسانی هستند که دنبال معنا می‌گردند، نه فقط اطلاعات.`,
+        strengths: [
+            `**تمایز هویتی ذاتی:** رقبای شما می‌توانند قیمت، محصول یا خدمت شما را کپی کنند — اما هویت شما را نمی‌توانند. این عمیق‌ترین خندق دفاعی در برندینگ است.`,
+            `**قدرت روایت‌گری:** شما می‌توانید داستان بسازید. و در دنیایی که همه چیز اطلاعات است، داستان تنها چیزی است که در ذهن می‌ماند.`,
+            `**جذب مخاطب هم‌ارزش:** برند مأموریت‌محور کسانی را جذب می‌کند که واقعاً باور دارند. این وفادارترین نوع مخاطب است — کسی که تبلیغات نمی‌خواهد، فقط صداقت.`
+        ],
+        weaknesses: `نقطه آسیب‌پذیر شما اینجاست: هویت قوی بدون سیستم، خسته‌کننده است. اگر رشد برند فقط به انرژی شخصی شما وابسته باشد، سقف دارد. باید از «برند = من» به «برند = سیستم» تبدیل شوید.`,
+        strategy: `تمرکز استراتژیک ۹۰ روزه: روایت برند خود را در قالب یک «مانیفست» مکتوب کنید. سه داستان واقعی از تأثیر کارتان آماده کنید. یک offer ساخته‌شده روی هویت طراحی کنید — نه روی ساعت یا خدمت.`,
+        emails: [`هفته ۱: داستان «چرا» — چرا این مسیر را انتخاب کردید`, `هفته ۲: یک تحول واقعی — داستان مشتری که تغییر کرد`, `هفته ۳: باورهای اصلی — چه چیزهایی را قبول ندارید`, `هفته ۴: دعوت — چرا همین الان زمان درست است`]
+    },
+    market_leader: {
+        narrative: `شما با ذهنیت رهبر بازار فکر می‌کنید — این یعنی شما رشد را نه به عنوان هدف، بلکه به عنوان سیستم می‌بینید.\n\nبرند شما ظرفیت بزرگ شدن را دارد. نه «بزرگ شدن در ذهن» — بلکه بزرگ شدن واقعی: مشتری بیشتر، درآمد بیشتر، تأثیر بیشتر. و این یعنی شما باید برندتان را مثل یک ماشین اقتصادی طراحی کنید.\n\nقدرت اصلی شما در تصمیم‌گیری سریع و تمرکز روی نتیجه است. در بازار ایران، این مزیت بزرگی است — چون اکثر برندها در استراتژی گیر می‌کنند و هیچوقت اجرا نمی‌کنند.`,
+        strengths: [
+            `**سیستم‌سازی ذاتی:** شما فرآیند می‌بینید جایی که دیگران فقط کار می‌بینند. این توانایی برند شما را از وابستگی به فرد رها می‌کند.`,
+            `**تمرکز روی نتیجه:** مخاطبان شما می‌دانند که با شما وارد بازی نتیجه می‌شوند — نه بازی وعده. این اعتماد را سریع می‌سازد.`,
+            `**رشد‌پذیری:** برخلاف برندهای هویتی که سقف انرژی شخصی دارند، برند شما می‌تواند با هر ابزار رشد — تیم، محتوا، پارتنرشیپ — بدون از دست دادن جوهرش گسترش پیدا کند.`
+        ],
+        weaknesses: `خطر اصلی شما: برند بدون گرما. وقتی همه چیز «رشد» و «سیستم» است، مخاطب احساس می‌کند یک چرخ‌دنده در ماشین شماست، نه یک انسان. باید لایه‌ای از ارتباط احساسی اضافه کنید.`,
+        strategy: `تمرکز استراتژیک: یک «case study» واقعی از رشدی که کمک کردید بسازید. آن را با داده و احساس روایت کنید. این پل بین سیستم و انسان است.`,
+        emails: [`هفته ۱: یک نتیجه واقعی که به آن افتخار می‌کنید`, `هفته ۲: سیستمی که پشت این نتیجه بود`, `هفته ۳: اشتباهی که یاد گرفتید`, `هفته ۴: offer برای کسانی که می‌خواهند همین مسیر را بروند`]
+    },
+    expert: {
+        narrative: `شما «مرجع» هستید — و در بازار ایران، این کمیاب‌ترین نوع برند است.\n\nمخاطبان شما وقتی سوال دارند، اول به شما فکر می‌کنند. این قدرتمندترین جایگاه در برندینگ است — چون بر پایه اعتماد ساخته شده، نه تبلیغات.\n\nعمق دانش شما یک خندق طبیعی است. رقبا می‌توانند قیمت را کپی کنند، طراحی را کپی کنند، حتی محتوا را کپی کنند — اما سال‌ها تجربه و تخصص واقعی را نمی‌توانند کپی کنند.`,
+        strengths: [
+            `**اعتبار ساخته‌شده:** برند شما روی پایه‌ای از اثبات بنا شده. هر مقاله، هر نظر، هر نتیجه — یک آجر به دیوار اعتبار شما اضافه می‌کند.`,
+            `**قیمت‌گذاری بر اساس ارزش:** اقتدار تخصصی اجازه می‌دهد بدون توجیه گران‌تر باشید. مشتری نمی‌گوید چرا این قدر؟ می‌گوید چطور می‌توانم کار کنم؟`,
+            `**محتوای ماندگار:** دانش شما asset است. هر محتوایی که تولید می‌کنید، نه فقط امروز، بلکه سال‌ها بعد هم مخاطب می‌آورد.`
+        ],
+        weaknesses: `ریسک برند شما: سردی. دانش بدون گرما، مخاطب را دور نگه می‌دارد. باید «انسان» پشت «متخصص» را هم نشان دهید — شک‌ها، سوال‌ها، لحظه‌های یادگیری.`,
+        strategy: `استراتژی ۹۰ روزه: یک «دیدگاه متفاوت» را که دیگران نمی‌گویند، با جرأت بیان کنید. این همان چیزی است که متخصص را از «متفاوت» جدا می‌کند.`,
+        emails: [`هفته ۱: یک باور رایج که اشتباه است`, `هفته ۲: عمیق‌ترین درسی که یاد گرفتید`, `هفته ۳: یک سوال که مدت‌هاست جواب می‌دهید`, `هفته ۴: چطور می‌توان از دانش شما استفاده کرد`]
+    },
+    problem_solver: {
+        narrative: `برند شما «نجات‌دهنده» است — و مردم وقتی مشکل دارند، به نجات‌دهنده نیاز دارند.\n\nقدرت شما در اینجاست: مشتری می‌داند که با شما «مسئله حل می‌شود». این ساده‌ترین و قوی‌ترین ارزش‌پیشنهادی در بازار است. نیازی به توضیح طولانی ندارد.\n\nشما می‌توانید از «موقعیت درد» به «موقعیت راه‌حل» مشتری را حرکت دهید. و این مسیر، اگر درست روایت شود، قوی‌ترین funnel فروش است.`,
+        strengths: [
+            `**ارزش فوری و ملموس:** مشتری قبل از خرید می‌داند چه می‌گیرد. این ریسک تصمیم را پایین می‌آورد و نرخ تبدیل را بالا می‌برد.`,
+            `**درآمد مستقیم از نتیجه:** شما می‌توانید بر اساس نتیجه قیمت بگذارید — نه ساعت. این مقیاس‌پذیرترین مدل درآمدی است.`,
+            `**مشتریان عاجل:** کسی که مشکل دارد، منتظر نمی‌ماند. بازار شما همیشه آماده خرید است — فقط باید آن‌ها را پیدا کنید.`
+        ],
+        weaknesses: `تله اصلی: رقابت قیمتی. اگر فقط «حل مسئله» باشید، همیشه کسی پیدا می‌شود که ارزان‌تر باشد. باید هویتی به برند اضافه کنید که بگوید «چرا من، نه دیگری».`,
+        strategy: `استراتژی ۹۰ روزه: یک case study کامل بنویسید — مشکل، فرآیند، نتیجه. این قوی‌ترین ابزار فروش شماست. آن را با جزئیات واقعی و احساسی بنویسید.`,
+        emails: [`هفته ۱: یک مشکل که مشتری دارد و نمی‌داند`, `هفته ۲: داستان حل یک مشکل واقعی`, `هفته ۳: چرا راه‌حل‌های معمول کار نمی‌کنند`, `هفته ۴: offer — حل مسئله خاص با نتیجه مشخص`]
+    },
+    transformational: {
+        narrative: `شما تحول می‌سازید — و این عمیق‌ترین ارزشی است که یک برند می‌تواند بیافریند.\n\nمخاطبانی که با شما کار می‌کنند، بعد از آن فرق می‌کنند. نه فقط اطلاعات بیشتری دارند — بلکه متفاوت فکر می‌کنند، متفاوت تصمیم می‌گیرند، متفاوت زندگی می‌کنند.\n\nاین قدرت شماست. و این قدرت، وقتی درست روایت شود، گران‌ترین و وفادارترین مشتریان را جذب می‌کند — کسانی که نه به دنبال اطلاعات، بلکه به دنبال تغییر هستند.`,
+        strengths: [
+            `**عمق تأثیر:** مشتری شما بعد از تعامل، شما را به خاطر می‌سپارد. این ماندگارترین نوع برند است.`,
+            `**قدرت referral:** تحول واقعی، مشتری را به سفیر تبدیل می‌کند. بهترین بازاریابی شما، مشتریانی هستند که تغییر کرده‌اند.`,
+            `**قیمت‌گذاری پریمیوم:** تحول ارزش‌گذاری با منطق ROI نمی‌شود. مشتریان برای تغییر زندگی، به اندازه تغییر زندگی پول می‌دهند.`
+        ],
+        weaknesses: `چالش شما: اثبات. تحول بلندمدت است و مشتری می‌خواهد قبل از خرید بداند چه اتفاقی می‌افتد. باید تحول را از طریق داستان‌های واقعی «قابل لمس» کنید.`,
+        strategy: `استراتژی ۹۰ روزه: ۳ داستان تحول واقعی از مشتریان قبلی جمع‌آوری کنید. با جزئیات احساسی بنویسید. این قوی‌ترین دارایی بازاریابی شماست.`,
+        emails: [`هفته ۱: قبل و بعد — یک تحول واقعی با نام و جزئیات`, `هفته ۲: باورهایی که مانع تحول می‌شوند`, `هفته ۳: فرآیند تحول — چطور اتفاق می‌افتد`, `هفته ۴: دعوت به اولین قدم`]
+    },
+    premium_creator: {
+        narrative: `شما برند پریمیوم هستید — و پریمیوم بودن یک استراتژی است، نه فقط یک قیمت.\n\nمشتریان شما برای «بهترین تجربه» پول می‌دهند. آن‌ها می‌دانند که گزینه‌های ارزان‌تر وجود دارد — اما انتخاب می‌کنند که با شما کار کنند چون کیفیت، ظرافت و جزئیات برایشان مهم است.\n\nاین یعنی هر نقطه تماس برند شما — از اولین دیدن تا بعد از خرید — باید «تجربه پریمیوم» بسازد. و شما این ظرفیت را دارید.`,
+        strengths: [
+            `**حاشیه سود بالا:** قیمت پریمیوم با کار کمتر، درآمد بیشتری می‌آورد. شما می‌توانید با ۱۰ مشتری درستِ ماه، بهتر از کسی که ۵۰ مشتری اشتباه دارد زندگی کنید.`,
+            `**مشتری با کیفیت:** مشتریان پریمیوم انتظارات واضح دارند، احترام می‌گذارند و معمولاً بهترین نتایج را می‌گیرند — چون commit هستند.`,
+            `**جایگاه متمایز:** بازار شلوغ از گزینه‌های ارزان است. پریمیوم بودن فضای خلوت‌تری دارد.`
+        ],
+        weaknesses: `ریسک پریمیوم: ناهماهنگی. اگر یک نقطه تماس ضعیف باشد — یک پیام بی‌کیفیت، یک دیرکرد، یک جواب عجولانه — کل ادراک پریمیوم آسیب می‌بیند. ثبات تنها ضمانت جایگاه پریمیوم است.`,
+        strategy: `استراتژی ۹۰ روزه: «تجربه پریمیوم» را از اول تا آخر روی کاغذ بنویسید. از اولین contact تا پس از تحویل. هر نقطه‌ای که می‌تواند بهتر شود را پیدا کنید.`,
+        emails: [`هفته ۱: فلسفه کیفیت — چرا پریمیوم؟`, `هفته ۲: جزئیاتی که دیگران نادیده می‌گیرند`, `هفته ۳: تجربه یک مشتری پریمیوم`, `هفته ۴: offer انحصاری برای مخاطبان خاص`]
+    },
+    community_builder: {
+        narrative: `شما «خانه» می‌سازید — و مردم به خانه برمی‌گردند.\n\nبرند شما چیزی فراتر از محصول یا خدمت می‌فروشد: احساس تعلق. مخاطبان شما نه فقط مشتری، بلکه عضو هستند. و عضویت وفادارترین نوع رابطه تجاری است.\n\nدر دنیایی که همه احساس تنهایی و پراکندگی دارند، کسی که می‌تواند یک جامعه واقعی بسازد — کسانی که به هم فکر می‌کنند، کنار هم رشد می‌کنند — یک ارزش فوق‌العاده خلق می‌کند.`,
+        strengths: [
+            `**وفاداری عمیق:** عضو یک جامعه، به راحتی نمی‌رود. چون رفتن نه فقط ترک برند، بلکه ترک افراد است.`,
+            `**بازاریابی ارگانیک:** جامعه‌ای که ساخته‌اید، برای شما بازاریابی می‌کند — بدون هزینه اضافه.`,
+            `**درآمد مکرر:** مدل عضویت، پایدارترین مدل درآمدی است. هر ماه، قبل از اینکه کاری بکنید، درآمد دارید.`
+        ],
+        weaknesses: `چالش اصلی: سیستم. جامعه بدون ساختار، آشوب می‌شود. باید فرآیندهای مشخص برای ورود، نگهداری و رشد اعضا داشته باشید.`,
+        strategy: `استراتژی ۹۰ روزه: یک «ritual» ثابت برای جامعه طراحی کنید — یک live هفتگی، یک challenge ماهانه، یک موضوع مشترک. ritual‌ها جامعه را زنده نگه می‌دارند.`,
+        emails: [`هفته ۱: چرا تنها بودن برای برند مضر است`, `هفته ۲: داستان ایجاد این جامعه`, `هفته ۳: یک عضو جامعه — داستان رشد او`, `هفته ۴: دعوت به پیوستن`]
+    },
+    strategic_operator: {
+        narrative: `شما ساختار می‌بینید جایی که دیگران فقط فرصت می‌بینند — و این قدرتمندترین مهارت در کسب‌وکار است.\n\nبرند شما روی پایه سیستم بنا شده. این یعنی می‌توانید scale کنید — نه فقط بزرگ شوید. فرق بزرگی است: بزرگ شدن بدون سیستم، فقط مشکلات بزرگ‌تر می‌سازد. اما رشد سیستم‌محور، ماشینی می‌سازد که حتی در غیاب شما کار می‌کند.\n\nمخاطبان شما کسانی هستند که خسته از کار تکراری و بی‌نتیجه‌اند. آن‌ها به کسی نیاز دارند که سیستم درست را نشانشان دهد.`,
+        strengths: [
+            `**مقیاس‌پذیری:** برند شما می‌تواند بدون تناسب مستقیم با ساعت کاری شما رشد کند.`,
+            `**اعتبار نتیجه‌محور:** مشتریان شما نتیجه می‌خواهند — و سیستم نتیجه می‌دهد. این اعتماد عمیق می‌سازد.`,
+            `**تفاوت قابل توضیح:** می‌توانید دقیقاً توضیح دهید که چطور کار می‌کنید و چرا جواب می‌دهد. این در فروش قدرت بزرگی است.`
+        ],
+        weaknesses: `نقطه کور: انسانیت. سیستم‌های خشک بدون گرمای انسانی، مخاطب را خسته می‌کند. باید «چرا» پشت سیستم را روایت کنید — داستان، ارزش‌ها، هدف.`,
+        strategy: `استراتژی ۹۰ روزه: یک «framework» اختصاصی برای آنچه انجام می‌دهید نام‌گذاری کنید. مثلاً «سیستم X-step». نام‌گذاری، برند شما را از مشاور به مکتب تبدیل می‌کند.`,
+        emails: [`هفته ۱: مشکل بزرگ — چرا بدون سیستم شکست می‌خورید`, `هفته ۲: معرفی framework اختصاصی شما`, `هفته ۳: نتیجه یک مشتری که این سیستم را اجرا کرد`, `هفته ۴: offer — پیاده‌سازی سیستم برای کسب‌وکار مشتری`]
+    },
+    creative_innovator: {
+        narrative: `برند شما در نقطه‌ای قرار دارد که رقبا نمی‌توانند به راحتی به آن برسند: خلاقیت ذاتی.\n\nشما مسائل را از زاویه‌ای تازه می‌بینید و این همان چیزی است که بازار همیشه به آن نیاز دارد — حتی اگر نداند. مشتریان شما کسانی هستند که از راه‌حل‌های تکراری خسته شده‌اند و دنبال چیزی متفاوت می‌گردند.\n\nاما خلاقیت بدون ساختار، انرژی پراکنده است. قدم بعدی شما تبدیل ایده‌های خلاق به یک فرآیند قابل تکرار است.`,
+        strengths: [
+            `**تمایز ذاتی:** شما همیشه متفاوت هستید — نه به زور، بلکه به طور طبیعی. این ارزشمندترین نوع تمایز است.`,
+            `**جذب مشتریان پیشرو:** کسانی که اول می‌خواهند دیده شوند، سراغ شما می‌آیند. این مخاطبان معمولاً بهترین سفیران برند هستند.`,
+            `**قابلیت pivot:** وقتی بازار تغییر می‌کند، شما سریع‌تر از رقبا adapt می‌شوید — چون خلاقیت در DNA شماست.`
+        ],
+        weaknesses: `خطر اصلی: پراکندگی. خلاقان اغلب با ایده‌های زیاد غرق می‌شوند و هیچ‌کدام را به پایان نمی‌رسانند. باید یک محصول یا خدمت اصلی را کامل کنید قبل از رفتن به ایده بعدی.`,
+        strategy: `استراتژی ۹۰ روزه: یک ایده خلاق را انتخاب کنید و آن را کاملاً اجرا کنید. ثبت کنید چطور به این ایده رسیدید — همین فرآیند خودش یک محتوای قوی است.`,
+        emails: [`هفته ۱: داستان پشت یک ایده نوآورانه`, `هفته ۲: چرا راه‌حل‌های معمول کافی نیستند`, `هفته ۳: فرآیند خلاق شما — چطور کار می‌کنید`, `هفته ۴: offer — راه‌حل تازه برای یک مسئله آشنا`]
+    },
+    mentor_guide: {
+        narrative: `برند شما مسیر را نشان می‌دهد — نه فقط اطلاعات می‌دهد. و این تفاوت بزرگی است.\n\nمخاطبان شما در نقطه‌ای از زندگی هستند که نیاز به راهنمایی دارند — نه فقط آموزش. آن‌ها جواب ندارند، مسیر می‌خواهند. و شما این مسیر را می‌شناسید چون خودتان آن را رفته‌اید.\n\nاعتماد عمیق مخاطب قوی‌ترین دارایی برند شماست. این اعتماد با هر راهنمایی درست، عمیق‌تر می‌شود.`,
+        strengths: [
+            `**اعتماد شخصی:** مخاطب شما نه فقط به دانش، بلکه به قضاوت شما اعتماد دارد. این گران‌ترین نوع رابطه تجاری است.`,
+            `**درآمد پایدار:** مربیگری معمولاً روابط بلندمدت می‌سازد — نه تراکنش‌های یکبار مصرف.`,
+            `**Referral قوی:** کسی که راهنمایی درست گرفته، راهنما را به همه معرفی می‌کند.`
+        ],
+        weaknesses: `تله مربیگری: وقت محدود. اگر مدل شما فقط یک به یک باشد، سقف درآمدی پایین است. باید راهنمایی را در قالب‌های مقیاس‌پذیر (دوره، گروه، کتاب) هم ارائه دهید.`,
+        strategy: `استراتژی ۹۰ روزه: یک «نقشه راه» مشخص برای مخاطب ایده‌آل خود بسازید. این نقشه راه هم ابزار فروش است، هم اولین قدم برای یک محصول آموزشی.`,
+        emails: [`هفته ۱: داستان یک مسیر — از کجا به کجا رفتید`, `هفته ۲: بزرگ‌ترین اشتباه مسیر — چه کسی راهنما نداشت`, `هفته ۳: نقشه راه — چطور مسیر را طی می‌کنند`, `هفته ۴: offer — همراهی در مسیر`]
+    },
+    empowerer: {
+        narrative: `برند شما مردم را قوی‌تر می‌کند — نه وابسته‌تر. و این عمیق‌ترین نوع ارزش است.\n\nشما الهام و ابزار می‌دهید تا مخاطب مسیر خودش را طی کند. این یعنی موفقیت مشتری شما، موفقیت برند شماست — و این چرخه، بهترین موتور رشد ممکن است.\n\nمخاطبانی که از شما قدرت گرفته‌اند، بهترین سفیران برند هستند چون داستان واقعی دارند.`,
+        strengths: [
+            `**اثر تکاثری:** یک نفر توانمند می‌شود و ده نفر دیگر را توانمند می‌کند. برند شما رشد ارگانیک ذاتی دارد.`,
+            `**وفاداری عمیق:** کسی که از شما قدرت گرفته، برند شما را فراموش نمی‌کند.`,
+            `**جامعه طبیعی:** توانمندسازی، جامعه‌های خودجوش می‌سازد — افرادی که با هم رشد می‌کنند.`
+        ],
+        weaknesses: `چالش اندازه‌گیری: توانمندسازی نتیجه‌ای نیست که بلافاصله دیده شود. باید سیستمی برای مستندسازی و نمایش این تأثیر داشته باشید — وگرنه مخاطب جدید نمی‌فهمد چه می‌گیرد.`,
+        strategy: `استراتژی ۹۰ روزه: ۵ داستان توانمندسازی واقعی از مخاطبان قبلی جمع‌آوری کنید. این داستان‌ها را با اجازه آن‌ها منتشر کنید. این قوی‌ترین نوع social proof است.`,
+        emails: [`هفته ۱: داستان یک تحول — از ضعف به قدرت`, `هفته ۲: ابزاری که قدرت می‌دهد — معرفی روش شما`, `هفته ۳: موانع درونی — چرا مردم قدرت خود را نمی‌بینند`, `هفته ۴: offer — اولین قدم به سمت قدرت`]
+    },
+    authentic_storyteller: {
+        narrative: `در دنیایی که همه در حال اجرا هستند، اصالت نادرترین کالاست — و شما آن را دارید.\n\nبرند شما بر پایه صداقت، شفافیت و داستان واقعی ساخته شده. مخاطبان شما نه فقط محصول، بلکه «شما» را می‌خرند — هویت، تجربه و دیدگاه شما. این وفادارترین نوع رابطه است.\n\nداستان واقعی شما قوی‌ترین ابزار بازاریابی است — بدون هزینه تبلیغات، بدون مصنوعی بودن.`,
+        strengths: [
+            `**اصالت به عنوان مزیت:** در بازاری که همه claim می‌کنند، صداقت واقعی مثل یک چراغ در تاریکی است.`,
+            `**ارتباط احساسی عمیق:** داستان واقعی، ارتباطی می‌سازد که هیچ تبلیغی نمی‌تواند بسازد.`,
+            `**محتوای بی‌پایان:** زندگی و تجربه شما منبع بی‌پایان محتوای اصیل است.`
+        ],
+        weaknesses: `خطر اصالت بدون استراتژی: محبوب می‌شوید اما درآمد ندارید. اصالت باید با یک offer مشخص همراه باشد — وگرنه فقط یک حساب اینستاگرام محبوب دارید، نه یک کسب‌وکار.`,
+        strategy: `استراتژی ۹۰ روزه: یک «داستان اصلی» بنویسید که بیشترین impact را داشته — لحظه‌ای که شما را تغییر داد. این داستان را در همه کانال‌هایتان استفاده کنید. داستان اصلی، هسته برندینگ محتوایی شماست.`,
+        emails: [`هفته ۱: لحظه‌ای که همه چیز را تغییر داد`, `هفته ۲: چیزی که هرگز نگفته‌اید — صادقانه‌ترین پست`, `هفته ۳: پشت صحنه — چطور واقعاً کار می‌کنید`, `هفته ۴: offer — برای کسانی که اصالت را می‌فهمند`]
+    }
+};
+
+const kingContent = {
+    visionary: {
+        deepNarrative: `برند مأموریت‌محور شما در عمیق‌ترین لایه، یک جنبش است — نه فقط یک کسب‌وکار.\n\nوقتی سیگنال هویت شما این قدر غالب است، یعنی شما «چرا» را بیشتر از «چه» می‌بینید. این دیدگاه نادر است. اکثر برندها از محصول شروع می‌کنند و امیدوارند که بازار آن‌ها را بخرد. شما از معنا شروع می‌کنید — و این یعنی مخاطب قبل از خرید، باور می‌کند.\n\nاما این قدرت یک سلاح دو لبه است: وقتی «چرا» شما واضح است، همه چیز درست جواب می‌دهد. وقتی «چرا» مبهم یا متغیر است، هیچ چیز جواب نمی‌دهد. پس اولین کار شما: شفاف‌سازی مأموریت به یک جمله قابل لمس.`,
+        signalAnalysis: `سیگنال هویت غالب شما نشان می‌دهد که برند شما از درون به بیرون می‌رود — نه برعکس. این بهترین مسیر است، اما نیاز به توازن دارد. سیگنال رشد پایین شما زنگ هشدار است: بدون فکر به مقیاس، برند به سقف شخصی می‌رسد. سیگنال تخصص متوسط نشان می‌دهد باید دانش خود را «قابل انتقال» کنید — محتوا، دوره، کتاب.`,
+        brandStage: `برند شما در مرحله «شکل‌گیری هویت» است — یعنی اصول وجود دارند اما هنوز به سیستم تبدیل نشده‌اند. این مرحله بحرانی است: برندهایی که از اینجا عبور می‌کنند، ماندگار می‌شوند. برندهایی که گیر می‌کنند، در چرخه «از نو شروع» می‌مانند.`,
+        monetization: `بهترین مدل درآمدی برای برند مأموریت‌محور: ابتدا محتوای رایگان باکیفیت برای اعتماد‌سازی، سپس offer‌های عمیق با قیمت بالا — نه offer‌های ارزان زیاد. یک مشتری که واقعاً باور دارد، ۱۰ برابر مشتری که فقط می‌خرد ارزش دارد.`,
+        opportunities: [
+            `**فرصت ۱ — مانیفست برند (هفته ۱-۲):** یک سند ۵۰۰ کلمه‌ای بنویسید که «چرا» و «برای کی» و «چه چیزی که قبول نداریم» را توضیح دهد. این مانیفست قوی‌ترین ابزار جذب مخاطب هم‌ارزش است.`,
+            `**فرصت ۲ — یک offer عمیق (هفته ۳-۶):** یک پکیج طراحی کنید که تحول واقعی بدهد — نه اطلاعات، بلکه تغییر. این offer باید گران باشد و ظرفیت محدود داشته باشد.`,
+            `**فرصت ۳ — سیستم محتوا (هفته ۷-۱۲):** یک چرخه محتوای ماهانه طراحی کنید که بدون فکر کردن اجرا شود: ۴ post اصلی در هفته، ۱ ایمیل در هفته، ۱ live در ماه.`
+        ],
+        consultationPrep: `سوالاتی که در جلسه ما بررسی می‌کنیم:\n• مأموریت شما در یک جمله چیست؟\n• مخاطب ایده‌آل شما دقیقاً کیست — ۳ ویژگی اصلی؟\n• offer فعلی شما چیست و چرا مشتری باید انتخاب کند؟\n• بزرگ‌ترین مانع رشد الان چیست؟\n• در ۶ ماه آینده چه عددی برای شما موفقیت است؟`
+    },
+    market_leader: {
+        deepNarrative: `رهبر بازار واقعی کسی نیست که بیشترین بودجه تبلیغاتی دارد — کسی است که بهترین سیستم را دارد.\n\nسیگنال رشد بالای شما نشان می‌دهد که ذهن شما همیشه در حال حساب کردن مقیاس است: «چطور می‌توانم این را بزرگ‌تر کنم؟» این دقیقاً همان ذهنیتی است که کسب‌وکارهای بزرگ از کسب‌وکارهای کوچک جدا می‌کند.\n\nاما «بزرگ فکر کردن» بدون «سیستم اجرا» فقط استرس می‌سازد. شما باید پیش از رشد، پایه‌های سیستم را بچینید — وگرنه هر مشتری جدید، یک مشکل جدید است.`,
+        signalAnalysis: `سیگنال رشد و حل مسئله قوی شما یعنی در عملیات خوبید اما شاید هویت برند ضعیف‌تر باشد. این رایج‌ترین تله برای رهبران بازار است: آنقدر مشغول «انجام دادن» می‌شوند که «بودن» فراموش می‌شود. برند بدون هویت، فقط یک شرکت است — نه یک برند.`,
+        brandStage: `برند شما در مرحله «در حال توسعه» است — سیستم‌های اولیه وجود دارند اما هنوز بهینه نشده‌اند. این مرحله مناسب‌ترین زمان برای سرمایه‌گذاری روی هویت برند است — قبل از اینکه رشد، مشکلات هویتی را تشدید کند.`,
+        monetization: `مدل درآمدی شما باید چندلایه باشد: یک offer پایه برای ورود (low commitment)، یک offer اصلی برای ارزش اصلی، یک offer پریمیوم برای مشتریان جدی. این funnel به شما اجازه می‌دهد بازار بزرگ‌تری را capture کنید.`,
+        opportunities: [
+            `**فرصت ۱ — تعریف «قلمرو» برند (هفته ۱-۲):** مشخص کنید که شما بهترین کجا هستید. رهبری بازار یعنی تسلط در یک حوزه مشخص، نه حضور در همه جا.`,
+            `**فرصت ۲ — یک lead magnet سیستمی (هفته ۳-۵):** یک ابزار رایگان بسازید که ارزش واقعی داشته باشد — checklist، calculator، template. این مخاطب را وارد سیستم شما می‌کند.`,
+            `**فرصت ۳ — اتوماسیون follow-up (هفته ۶-۱۲):** یک سکوانس ۷-روزه ایمیل بسازید که به طور خودکار مخاطب را از آشنایی به خرید هدایت کند.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• بزرگ‌ترین bottleneck رشد الان چیست؟\n• کدام بخش از کار شما سیستم دارد و کدام بخش هنوز دستی است؟\n• ایده‌آل‌ترین مشتری شما چه ویژگی‌هایی دارد؟\n• چه offer‌ای می‌توانید بسازید که مقیاس‌پذیر باشد؟\n• در ۱۲ ماه آینده چه عددی رضایت‌بخش است؟`
+    },
+    expert: {
+        deepNarrative: `اقتدار تخصصی عمیق‌ترین نوع اعتماد را می‌سازد — اعتمادی که نه از تبلیغ، بلکه از اثبات می‌آید.\n\nسیگنال تخصص بالای شما نشان می‌دهد که سال‌ها سرمایه‌گذاری کرده‌اید — روی دانش، روی تجربه، روی نتایج. این سرمایه‌گذاری الان باید monetize شود. اما متخصصان اغلب در این تله می‌افتند: دانش دارند اما نمی‌دانند چطور آن را به درآمد تبدیل کنند.\n\nجواب ساده است: دانش شما باید به قالب‌های قابل فروش تبدیل شود. مشاوره، دوره، کتاب، consulting retainer — هر کدام یک کانال درآمدی مجزا هستند.`,
+        signalAnalysis: `سیگنال تخصص غالب با هویت متوسط نشان می‌دهد که «می‌دانید» اما «نمی‌گویید». بسیاری از متخصصان بهترین محتوا را در ذهن دارند اما از انتشار می‌ترسند — از قضاوت، از کامل نبودن. این ترس باید کنار برود. ناقص‌ترین محتوای واقعی، ارزشمندتر از کامل‌ترین محتوای ذهنی است.`,
+        brandStage: `برند شما در مرحله «تثبیت» است — اعتبار وجود دارد اما هنوز leverage نشده. این بهترین موقعیت ممکن است: شما پایه دارید و فقط باید روی آن بنا کنید.`,
+        monetization: `مدل درآمدی بهینه برای اقتدار تخصصی: ۱) محتوای رایگان اما باکیفیت برای جذب مخاطب، ۲) یک دوره آموزشی برای درآمد passive، ۳) مشاوره یا coaching برای درآمد premium. این سه لایه به هم وابسته‌اند.`,
+        opportunities: [
+            `**فرصت ۱ — یک «دیدگاه متفاوت» (هفته ۱):** یک باور رایج در حوزه شما که اشتباه است را با جرأت بنویسید. این پست برند شما را از «متخصص» به «رهبر فکری» ارتقا می‌دهد.`,
+            `**فرصت ۲ — یک دوره کوچک (هفته ۲-۸):** یک مشکل مشخص را در یک دوره ۴-۶ ساعته حل کنید. قیمت‌گذاری پریمیوم کنید. ظرفیت محدود بگذارید.`,
+            `**فرصت ۳ — podcast یا series محتوایی (هفته ۴-۱۲):** یک series منظم بسازید که عمق شما را نشان دهد. نه محتوای سطحی — محتوایی که رقبا نمی‌توانند تولید کنند.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• عمیق‌ترین چیزی که می‌دانید و دیگران نمی‌دانند چیست؟\n• مخاطب ایده‌آل شما برای یادگیری از شما چه سوالاتی دارد؟\n• آیا دوره یا محتوای آموزشی دارید؟ اگر ندارید، چرا؟\n• قیمت مشاوره شما چقدر است و چرا این عدد؟\n• در ۶ ماه آینده می‌خواهید به عنوان متخصص در چه موضوعی شناخته شوید؟`
+    },
+    problem_solver: {
+        deepNarrative: `حل مسئله ساده‌ترین ارزش‌پیشنهادی است — و به همین دلیل، قوی‌ترین.\n\nمخاطب شما وقتی به شما می‌رسد، درد دارد. و درد بهترین انگیزه خرید است. شما در موقعیتی قرار دارید که مخاطب آماده خرید است — فقط باید درست به او برسید و اعتماد را بسازید.\n\nاما «حل‌کننده مسئله» بودن یک تله هم دارد: اگر فقط به «مشکل» فکر کنید و به «هویت» فکر نکنید، برند شما تبدیل به یک ابزار می‌شود — نه یک برند. و ابزارها قابل جایگزینی هستند.`,
+        signalAnalysis: `سیگنال حل مسئله قوی با هویت پایین یعنی «می‌دانید چطور» اما «نمی‌دانید چرا شما». مشتری می‌پرسد: چرا این فرد، نه کس دیگری؟ پاسخ به این سوال، برند شما را از «خدمت‌دهنده» به «انتخاب اول» تبدیل می‌کند.`,
+        brandStage: `برند شما در مرحله «ارائه ارزش» است — نتایج وجود دارند اما هنوز به داستان تبدیل نشده‌اند. قدم بعدی: مستندسازی نتایج به شکلی که دیگران بتوانند آن را ببینند و باور کنند.`,
+        monetization: `مدل درآمدی: از «پروژه‌محور» به «نتیجه‌محور» تغییر دهید. به جای فروش ساعت یا خدمت، نتیجه بفروشید. «طراحی سایت» در مقابل «سایتی که X% conversion بیشتر دارد». این جابجایی، قیمت را ۳-۵ برابر می‌کند.`,
+        opportunities: [
+            `**فرصت ۱ — case study با داده (هفته ۱-۲):** یک داستان موفقیت واقعی با اعداد مشخص بنویسید. «درآمد مشتری ۴۰ درصد رشد کرد» یا «زمان صرف‌شده ۶۰ درصد کاهش یافت». اعداد باور می‌سازند.`,
+            `**فرصت ۲ — تعریف «مشکل اختصاصی» (هفته ۲-۴):** یک مشکل مشخص را که بهتر از همه حل می‌کنید تعریف کنید و روی آن focus کنید. تخصص بیشتر از عمومیت درآمد می‌آورد.`,
+            `**فرصت ۳ — سیستم referral (هفته ۵-۱۲):** مشتریان راضی بهترین فروشنده‌اند. یک فرآیند مشخص برای دریافت referral طراحی کنید.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• دقیقاً چه مشکلی را بهتر از همه حل می‌کنید؟\n• آخرین ۵ مشتری چه نتیجه‌ای گرفتند؟\n• چرا مشتری باید شما را به رقیب ترجیح دهد؟\n• بزرگ‌ترین مانع در فروش الان چیست؟\n• آیا مشتریان راضی شما به دیگران معرفی می‌کنند؟`
+    },
+    transformational: {
+        deepNarrative: `تحول واقعی گران‌ترین چیزی است که یک انسان می‌خرد — چون باید با تمام وجود آن را بخواهد.\n\nشما این ظرفیت را دارید که مردم را از جایی به جایی دیگر ببرید. نه با اطلاعات — با تغییر باور، تغییر نگرش، تغییر رفتار. این عمیق‌ترین نوع ارزش است.\n\nاما تحول را نمی‌توان به همه فروخت. مشتری «تحول» باید آماده تغییر باشد — نه فقط کنجکاو. پس یکی از مهارت‌های کلیدی شما، qualify کردن مشتری قبل از فروش است.`,
+        signalAnalysis: `ترکیب سیگنال هویت و تخصص نزدیک به هم، نشانه «رهبر تحول‌ساز» واقعی است. شما هم می‌دانید و هم هستید. این ترکیب نادر است و باید leverage شود. نقطه ضعف احتمالی: رشد پایین یعنی باید روی مقیاس‌پذیری فکر کنید.`,
+        brandStage: `برند شما در مرحله «بلوغ» است — هویت و تخصص وجود دارند. زمان آن رسیده که این دارایی‌ها را به سیستم درآمدی پایدار تبدیل کنید.`,
+        monetization: `مدل درآمدی برای رهبر تحول‌ساز: ۱) محتوای رایگان برای نشان دادن عمق، ۲) یک group program برای مقیاس، ۳) 1:1 coaching برای مشتریان پریمیوم. هر لایه باید تحول واقعی بدهد — نه فقط اطلاعات.`,
+        opportunities: [
+            `**فرصت ۱ — ۳ داستان تحول (هفته ۱-۲):** واقعی‌ترین داستان‌های تحولی که کمک کرده‌اید را بنویسید. نه testimonial کلیشه‌ای — داستان با جزئیات احساسی.`,
+            `**فرصت ۲ — framework تحول (هفته ۳-۶):** مسیر تحولی که مشتریان طی می‌کنند را به یک مدل بصری تبدیل کنید. این framework، برند شما را از «کوچ» به «مکتب» تبدیل می‌کند.`,
+            `**فرصت ۳ — group program (هفته ۷-۱۲):** یک برنامه گروهی ۸-۱۲ هفته‌ای طراحی کنید. group program مقیاس می‌دهد بدون اینکه از عمق کم کند.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• تعریف شما از «تحول موفق» چیست؟\n• مشتری ایده‌آل شما در چه نقطه‌ای از زندگی است؟\n• بزرگ‌ترین تحولی که کمک کرده‌اید چه بود؟\n• چطور مطمئن می‌شوید که مشتری آماده تحول است؟\n• در ۶ ماه آینده می‌خواهید چند نفر را تحول دهید؟`
+    },
+    premium_creator: {
+        deepNarrative: `پریمیوم بودن یک ادعا نیست — یک تجربه است. و تجربه در هر لحظه تماس ساخته می‌شود.\n\nشما این ظرفیت را دارید که یک تجربه کامل پریمیوم بسازید — از اولین دیدن تا بعد از تحویل. این یعنی همه چیز: طراحی، لحن، پاسخ‌گویی، packaging، follow-up — همه باید یک پیام بدهند: «این برند فرق دارد».\n\nپریمیوم بودن اما یک شرط دارد: ثبات. یک لحظه ضعف کافی است که ادراک پریمیوم آسیب ببیند. پس سیستم‌های تضمین کیفیت به اندازه خود کیفیت مهم هستند.`,
+        signalAnalysis: `ترکیب متوازن سیگنال‌های شما نشان می‌دهد که برند پریمیوم شما روی چند پایه استوار است — نه یک پایه. این مزیت است: اگر یک بخش ضعیف شد، بقیه نگه می‌دارند. اما هم‌زمان، باید هر چهار بخش را در سطح پریمیوم نگه دارید.`,
+        brandStage: `برند شما در مرحله «تثبیت پریمیوم» است. جایگاه ادعا شده اما هنوز کامل تثبیت نشده. قدم بعدی: مستندسازی و نمایش تجربه پریمیوم به شکلی که مخاطب قبل از خرید بتواند حس کند.`,
+        monetization: `مدل درآمدی پریمیوم: کمتر بفروشید، گران‌تر بفروشید. ۱۰ مشتری پریمیوم از ۵۰ مشتری عادی بهتر است — چه از نظر درآمد، چه از نظر کیفیت کار، چه از نظر سلامت ذهنی.`,
+        opportunities: [
+            `**فرصت ۱ — نقشه تجربه پریمیوم (هفته ۱-۲):** تمام نقاط تماس با مشتری را رسم کنید. برای هر نقطه بنویسید: «چطور این لحظه می‌تواند پریمیوم احساس شود؟»`,
+            `**فرصت ۲ — portfolio پریمیوم (هفته ۳-۶):** بهترین کارهایتان را با طراحی پریمیوم نمایش دهید. تصویر باکیفیت، توضیح عمیق، نتایج واقعی.`,
+            `**فرصت ۳ — waiting list (هفته ۴+):** محدودیت ظرفیت، پریمیوم بودن را تقویت می‌کند. یک waiting list بسازید. کمیابی، ارزش می‌سازد.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• تجربه پریمیوم در حوزه شما چه شکلی است؟\n• مشتریان پریمیوم شما چه ویژگی‌هایی دارند؟\n• الان کدام نقطه تماس ضعیف‌ترین است؟\n• آیا قیمت‌گذاری شما با جایگاه پریمیوم همخوانی دارد؟\n• در ۶ ماه آینده می‌خواهید با چند مشتری کار کنید؟`
+    },
+    community_builder: {
+        deepNarrative: `جامعه‌ای که می‌سازید، زنده‌ترین نوع برند است — چون توسط اعضا نفس می‌کشد.\n\nقدرت برند شما در این است که «تنها» نیستید — شما یک اکوسیستم هستید. اعضای جامعه شما نه فقط از شما یاد می‌گیرند، بلکه از هم یاد می‌گیرند، به هم کمک می‌کنند، با هم رشد می‌کنند. و شما در مرکز این شبکه هستید.\n\nاما جامعه بدون ساختار، آشوب است. بدون ritual‌های منظم، cold می‌شود. بدون اهداف مشترک، پراکنده می‌شود. پس برند شما باید در عین حال «خلق‌کننده جامعه» و «معمار جامعه» باشد.`,
+        signalAnalysis: `سیگنال هویت غالب با حل مسئله متوسط نشان می‌دهد که جامعه شما بیشتر «تعلق‌محور» است تا «نتیجه‌محور». این خوب است — اما اگر بتوانید نتیجه ملموس هم اضافه کنید («در این جامعه X اتفاق می‌افتد»)، retention بالاتر می‌رود.`,
+        brandStage: `برند شما در مرحله «رشد جامعه» است. اعضا وجود دارند اما هنوز به critical mass نرسیده‌اید. قدم بعدی: ritual‌های ثابت که جامعه را زنده نگه دارد.`,
+        monetization: `مدل درآمدی: membership fee ماهانه یا سالانه. پایدارترین مدل درآمدی موجود. مزیت اضافه: شما هر ماه می‌دانید درآمدتان چقدر است — قبل از اینکه کاری کنید.`,
+        opportunities: [
+            `**فرصت ۱ — ritual هفتگی (هفته ۱):** یک رویداد ثابت هفتگی بسازید — live، Q&A، challenge. ritual‌ها ستون جامعه هستند.`,
+            `**فرصت ۲ — onboarding جدید اعضا (هفته ۲-۳):** یک فرآیند خوش‌آمدگویی بسازید که عضو جدید احساس تعلق کند — نه گمگشتگی.`,
+            `**فرصت ۳ — success story اعضا (هفته ۴+):** موفقیت‌های اعضا را highlight کنید. این هم جامعه را گرم نگه می‌دارد، هم بهترین ابزار جذب عضو جدید است.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• جامعه شما الان چند عضو دارد و چقدر active هستند؟\n• یک ritual ثابت دارید؟\n• عضو ایده‌آل جامعه شما چه کسی است؟\n• چطور عضو جدید وارد جامعه می‌شود؟\n• در ۶ ماه آینده می‌خواهید چند عضو فعال داشته باشید؟`
+    },
+    strategic_operator: {
+        deepNarrative: `اپراتور استراتژیک کسی است که بازی را می‌بیند — نه فقط یک حرکت.\n\nشما سیستم را دوست دارید. و این عمیق‌ترین هدیه‌ای است که می‌توانید به مشتریانتان بدهید: یک سیستم که بدون حضور دائمی شما کار کند، رشد دهد، و نتیجه بدهد.\n\nاما برند استراتژیک یک چالش منحصربه‌فرد دارد: سیستم‌ها پیچیده هستند، و پیچیدگی می‌ترساند. باید بتوانید ارزش خود را ساده توضیح دهید — ساده‌تر از آنچه فکر می‌کنید نیاز است.`,
+        signalAnalysis: `سیگنال رشد و تخصص قوی با هویت متوسط، الگوی کلاسیک اپراتور استراتژیک است. می‌دانید چطور کار کند و چطور رشد کند — اما باید روی «چرا شما» کار کنید. هویت برند شما باید همان قدر قوی باشد که سیستم‌های شما.`,
+        brandStage: `برند شما در مرحله «بهینه‌سازی» است — سیستم‌ها وجود دارند اما هنوز می‌توان بهتر کرد. این مرحله برای leverage کردن تخصص استراتژیک در قالب offer‌های مشخص ایده‌آل است.`,
+        monetization: `مدل درآمدی: retainer ماهانه یا برنامه پیاده‌سازی. «پیاده‌سازی سیستم X در ۹۰ روز» یک offer واضح، قابل قیمت‌گذاری، و ارزش بالاست.`,
+        opportunities: [
+            `**فرصت ۱ — نام‌گذاری framework (هفته ۱):** به سیستمی که از آن استفاده می‌کنید یک اسم اختصاصی بدهید. «سیستم ۳-مرحله‌ای X» یا «متد Y». نام‌گذاری، ارزش ادراکی را چند برابر می‌کند.`,
+            `**فرصت ۲ — یک audit رایگان (هفته ۲-۴):** یک audit ۳۰ دقیقه‌ای رایگان ارائه دهید که مشکل اصلی را نشان دهد. این بهترین lead generation برای اپراتور استراتژیک است.`,
+            `**فرصت ۳ — case study سیستمی (هفته ۵-۱۲):** نشان دهید که چطور یک سیستم، یک کسب‌وکار را تغییر داد — با اعداد، مراحل، و نتیجه مشخص.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• ساده‌ترین توضیح کار شما چیست؟\n• بزرگ‌ترین سیستمی که پیاده‌سازی کرده‌اید چه نتیجه‌ای داشت؟\n• مشتری ایده‌آل شما در چه مرحله‌ای از کسب‌وکار است؟\n• offer اصلی شما الان چیست؟\n• در ۶ ماه آینده چند مشتری retainer می‌خواهید داشته باشید؟`
+    },
+    creative_innovator: {
+        deepNarrative: `خلاقیت شما یک مزیت رقابتی است — اما فقط وقتی در یک سیستم قرار بگیرد.\n\nبرند خلاق نوآور در جایی قرار می‌گیرد که رقبا نمی‌توانند تقلید کنند: فرآیند تفکر منحصربه‌فرد شما. این فرآیند باید مستندسازی، نام‌گذاری و به یک روش‌شناسی قابل فروش تبدیل شود.\n\nمخاطبان شما افرادی هستند که از همه راه‌حل‌های معمول خسته شده‌اند و دنبال چیزی می‌گردند که قبلاً ندیده‌اند. شما این چیز را دارید.`,
+        signalAnalysis: `امتیاز بالای creative_innovator نشان می‌دهد که تفکر خلاق در هسته برند شماست. این باید leverage شود — نه پنهان. امتیاز‌های دیگر نشان می‌دهد کدام جنبه از خلاقیت شما غالب‌تر است: خلق هویت، حل مسئله خلاق، یا نوآوری در سیستم.`,
+        brandStage: `برند خلاق نوآور معمولاً در مرحله «شناخته شدن» است — ایده‌ها هستند اما هنوز به یک برند منسجم تبدیل نشده‌اند. قدم بعدی: انتخاب یک حوزه مشخص برای تعمیق، نه گسترش.`,
+        monetization: `مدل درآمدی بهینه: فروش «رویکرد» نه فقط «محصول». مثلاً به جای «طراحی لوگو»، «هویت برند از طریق روش‌شناسی X». این جابجایی ساده، قیمت را چند برابر می‌کند.`,
+        opportunities: [
+            `**فرصت ۱ — نام‌گذاری روش خلاق (هفته ۱-۲):** فرآیند خلاق خود را نام‌گذاری کنید. «متد Y» یا «رویکرد Z» باعث می‌شود برندتان از «خلاق» به «صاحب یک مکتب» تبدیل شود.`,
+            `**فرصت ۲ — showcase خلاقیت (هفته ۲-۵):** یک پروژه خلاق از ابتدا تا انتها را مستند کنید — فرآیند، چالش‌ها، راه‌حل‌های غیرمعمول. این content بهترین نمونه‌کار شماست.`,
+            `**فرصت ۳ — workshop خلاقیت (هفته ۶-۱۲):** یک workshop «تفکر خلاق» طراحی کنید. این مقیاس‌پذیرترین راه برای monetize کردن طرز تفکر شماست.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• یک ایده خلاق که هنوز اجرا نشده ولی به آن فکر می‌کنید چیست؟\n• بهترین کار خلاقی که تا حالا کرده‌اید کدام بود و چرا؟\n• چطور از ایده به اجرا می‌رسید — فرآیند واقعی شما؟\n• مخاطب ایده‌آل شما برای خلاقیت چه کسی است؟\n• بزرگ‌ترین مانع در فروش خلاقیت چیست؟`
+    },
+    mentor_guide: {
+        deepNarrative: `مربیگری واقعی نادرترین و ارزشمندترین خدمتی است که یک انسان می‌تواند به انسان دیگر بدهد.\n\nشما نه فقط اطلاعات، بلکه چیزی عمیق‌تر می‌دهید: مسیر. و این مسیر از تجربه شخصی شما می‌آید — نه از کتاب. مخاطبان شما این را حس می‌کنند و به همین خاطر اعتماد می‌کنند.\n\nاما مربیگری یک به یک سقف دارد. باید یاد بگیرید که «حضور» خود را مقیاس‌پذیر کنید.`,
+        signalAnalysis: `امتیاز بالا در mentor_guide با expertise نشان می‌دهد که شما ترکیب نادری دارید: دانش عمیق + توانایی انتقال آن. این ترکیب باید در محتوا، دوره‌ها و برنامه‌های گروهی استفاده شود.`,
+        brandStage: `برند مربی/راهنما معمولاً در مرحله «تأثیر محدود» است — تأثیر عمیق دارید اما روی تعداد محدودی. قدم بعدی: scale کردن تأثیر از طریق محتوا و برنامه‌های گروهی.`,
+        monetization: `مدل درآمدی سه لایه: ۱) محتوای رایگان برای جذب، ۲) دوره/برنامه گروهی برای درآمد مقیاس‌پذیر، ۳) مربیگری یک به یک پریمیوم برای عمیق‌ترین تأثیر. این سه لایه به هم کمک می‌کنند.`,
+        opportunities: [
+            `**فرصت ۱ — نقشه راه مکتوب (هفته ۱-۲):** مسیری که مخاطبان باید طی کنند را روی کاغذ بیاورید. این نقشه راه هم ابزار فروش است، هم اولین محصول دیجیتال.`,
+            `**فرصت ۲ — برنامه گروهی (هفته ۳-۸):** یک برنامه ۶-۱۰ هفته‌ای گروهی طراحی کنید. این مقیاس‌پذیرترین فرمت برای مربیگری است.`,
+            `**فرصت ۳ — library محتوای راهنما (هفته ۴-۱۲):** هر راهنمایی که به مشتری می‌دهید را مستندسازی کنید. این library به تدریج به بزرگ‌ترین دارایی برند شما تبدیل می‌شود.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• یک نفر را که راهنمایی کرده‌اید و تغییر کرده بنویسید — جزئیات واقعی.\n• چه تفاوتی بین مربیگری خودتان و بقیه می‌بینید؟\n• آیا برنامه گروهی دارید؟ اگر نه، چرا؟\n• مخاطب ایده‌آل شما در چه مرحله از زندگی است؟\n• در ۶ ماه آینده می‌خواهید چند نفر را راهنمایی کنید؟`
+    },
+    empowerer: {
+        deepNarrative: `توانمندسازی عمیق‌ترین هدیه‌ای است که یک برند می‌تواند بدهد — و نادرترین.\n\nبیشتر برندها مردم را به خودشان وابسته می‌کنند. برند شما برعکس عمل می‌کند: مخاطب را قوی‌تر می‌کند تا خودش بتواند بایستد. این پارادوکس جالبی است — اما بهترین کسب‌وکارها روی همین پارادوکس ساخته شده‌اند.\n\nمخاطبی که از شما قدرت گرفته، هرگز شما را فراموش نمی‌کند.`,
+        signalAnalysis: `امتیاز بالا در empowerer نشان می‌دهد که انگیزه اصلی شما کمک به رشد دیگران است. این اصیل‌ترین نوع برند است — اما باید آن را در یک ساختار تجاری پایدار قرار دهید تا بتوانید ادامه دهید.`,
+        brandStage: `برند توانمندساز معمولاً در مرحله «محبوب اما کم‌درآمد» است — چون مشکل «نمی‌خواهم از کمک پول بگیرم» وجود دارد. باید این ذهنیت را تغییر دهید: پول گرفتن از توانمندسازی، به شما اجازه می‌دهد بیشتر توانمندسازی کنید.`,
+        monetization: `مدل درآمدی: program‌های توانمندسازی با نتیجه مشخص. به جای «coaching session»، «برنامه X-هفته‌ای برای رسیدن به Y». نتیجه مشخص، فروش را آسان می‌کند.`,
+        opportunities: [
+            `**فرصت ۱ — مستندسازی تأثیر (هفته ۱-۲):** ۵ داستان توانمندسازی واقعی جمع‌آوری کنید. اعداد، احساسات، قبل و بعد. این داستان‌ها بهترین ابزار فروش هستند.`,
+            `**فرصت ۲ — برنامه توانمندسازی (هفته ۳-۸):** یک برنامه با نتیجه مشخص طراحی کنید: «در ۸ هفته، از X به Y می‌رسید». نتیجه مشخص = فروش آسان.`,
+            `**فرصت ۳ — جامعه توانمندسازی (هفته ۶-۱۲):** افرادی که از شما قدرت گرفته‌اند را به هم وصل کنید. این جامعه، موتور رشد ارگانیک برند شماست.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• یک نفر که توانمند کرده‌اید — داستان کامل.\n• چه چیزی مانع از اینکه این کار را به درآمد تبدیل کنید شده؟\n• offer اصلی شما الان چیست؟\n• مخاطب ایده‌آل قبل از توانمندسازی در چه وضعیتی است؟\n• در ۶ ماه آینده می‌خواهید چه تعداد توانمندسازی کرده باشید؟`
+    },
+    authentic_storyteller: {
+        deepNarrative: `اصالت در دنیای امروز یک استراتژی است — نه فقط یک ارزش.\n\nوقتی همه در حال بازی کردن نقش هستند، کسی که «خودش» است مثل یک مغناطیس عمل می‌کند. برند شما بر پایه این مغناطیس ساخته شده. مخاطبانی که جذب می‌شوند، وفادارترین و باکیفیت‌ترین مشتریان هستند — چون با هویت واقعی شما ارتباط برقرار کرده‌اند.\n\nاما اصالت بدون استراتژی، فقط یک حساب شبکه اجتماعی محبوب می‌سازد — نه یک کسب‌وکار.`,
+        signalAnalysis: `امتیاز بالا در authentic_storyteller نشان می‌دهد که ارتباط انسانی در هسته برند شماست. این باید با یک offer مشخص همراه شود — وگرنه مخاطب دوست می‌شود اما مشتری نمی‌شود.`,
+        brandStage: `برند راوی اصالت معمولاً در مرحله «محبوبیت بدون سیستم» است. جذب مخاطب خوب است اما مسیر تبدیل مخاطب به مشتری هنوز مشخص نیست.`,
+        monetization: `مدل درآمدی: offer‌هایی که از اصالت شما می‌آیند — نه محصولات generic. «کار با من» باید بر پایه «من» طراحی شود، نه بر پایه آنچه بازار می‌فروشد.`,
+        opportunities: [
+            `**فرصت ۱ — داستان اصلی برند (هفته ۱):** یک داستان بنویسید که واقعی‌ترین و مؤثرترین چیزی باشد که تا حالا نوشته‌اید. این داستان، هسته همه محتوای آینده است.`,
+            `**فرصت ۲ — offer بر پایه هویت (هفته ۲-۵):** یک offer طراحی کنید که فقط «شما» می‌توانید بدهید — نه هیچ رقیبی. این offer باید مستقیماً از داستان و تجربه شما بیاید.`,
+            `**فرصت ۳ — پشت صحنه منظم (هفته ۳-۱۲):** یک فرمت ثابت برای نشان دادن «پشت صحنه» طراحی کنید. پشت صحنه اصیل، قوی‌ترین محتوا برای این آرکتایپ است.`
+        ],
+        consultationPrep: `سوالات جلسه:\n• اصیل‌ترین چیزی که در برندتان دارید چیست؟\n• چه چیزی را هنوز نگفته‌اید که باید بگویید؟\n• offer فعلی شما چطور از هویت شما می‌آید؟\n• مخاطب ایده‌آل شما چه کسی است — فراتر از دموگرافیک؟\n• در ۶ ماه آینده می‌خواهید به عنوان چه «صدایی» شناخته شوید؟`
+    }
+};
+
+// ===== SIGNAL LABELS =====
+const signalLabels = {
+    identity:  { fa:"هویت و خلق", en:"Identity & Creation" },
+    expertise: { fa:"تخصص و سیستم", en:"Expertise & Systems" },
+    impact:    { fa:"اثرگذاری انسانی", en:"Human Impact" },
+    growth:    { fa:"رشد و نتیجه", en:"Growth & Results" }
+};
+
+// ===== STATE =====
+let selectedPath = null;
+let currentQuestion = 0;
+let answers = [];
+let quizResult = null;
+
+// ===== NAVIGATION =====
+function goToPathSelection() {
+    if (!userData.email) { switchPage("emailPage"); return; }
+    switchPage("pathPage");
+}
+
+function goToHome() {
+    answers = []; currentQuestion = 0; selectedPath = null; quizResult = null;
+    userData = { name: '', email: '' };
+    localStorage.removeItem('ikigai_user');
+    switchPage("homePage");
+}
+
+function selectPath(path, event) {
+    selectedPath = path;
+    document.querySelectorAll('.path-card').forEach(c => c.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+    setTimeout(() => startQuiz(), 300);
+}
+
+function startQuiz() {
+    const qs = getQuestions();
+    answers = qs.map(() => ({ optionIdx:null, note:'' }));
+    currentQuestion = 0;
+    switchPage("quizPage");
+    displayQuestion();
+}
+
+// ===== QUIZ ENGINE =====
+function displayQuestion() {
+    const qs = getQuestions();
+    const q = qs[currentQuestion];
+    const ans = answers[currentQuestion];
+
+    document.getElementById('questionNumber').textContent =
+        'سوال ' + (currentQuestion+1) + ' از ' + qs.length + ' — ' + (selectedPath==='business'?'مسیر کسب‌وکار':'مسیر فردی');
+    document.getElementById('questionText').textContent = q.text;
+
+    let hintEl = document.getElementById('questionHint');
+    if (!hintEl) {
+        hintEl = document.createElement('p');
+        hintEl.id = 'questionHint';
+        hintEl.style.cssText = 'color:var(--text-muted);font-size:0.85em;margin:4px 0 12px;';
+        document.getElementById('questionText').after(hintEl);
+    }
+    hintEl.textContent = q.hint;
+
+    const container = document.getElementById('answersContainer');
+    container.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn' + (ans.optionIdx===idx?' selected':'');
+        btn.textContent = opt;
+        btn.onclick = () => {
+            answers[currentQuestion].optionIdx = answers[currentQuestion].optionIdx===idx ? null : idx;
+            displayQuestion();
+        };
+        container.appendChild(btn);
+    });
+
+    let wrap = document.getElementById('answerNoteWrap');
+    if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'answerNoteWrap';
+        wrap.style.cssText = 'margin-top:14px;';
+        const lbl = document.createElement('label');
+        lbl.textContent = 'توضیح اضافی (اختیاری)';
+        lbl.style.cssText = 'display:block;font-size:0.82em;color:var(--text-muted);margin-bottom:6px;';
+        const ta = document.createElement('textarea');
+        ta.id = 'answerNote';
+        ta.placeholder = 'توضیح دقیق‌تر بنویسید...';
+        ta.style.cssText = 'width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-family:inherit;font-size:0.9em;min-height:80px;resize:vertical;outline:none;';
+        ta.oninput = () => { answers[currentQuestion].note = ta.value; };
+        wrap.appendChild(lbl); wrap.appendChild(ta);
+        container.after(wrap);
+    }
+    document.getElementById('answerNote').value = ans.note || '';
+    updateProgress(); updateNavigation();
+}
+
+function nextQuestion() {
+    const qs = getQuestions();
+    if (currentQuestion < qs.length-1) { currentQuestion++; displayQuestion(); }
+    else analyzeResults();
+}
+
+function previousQuestion() {
+    if (currentQuestion > 0) { currentQuestion--; displayQuestion(); }
+}
+
+function updateProgress() {
+    const qs = getQuestions();
+    document.getElementById('progressFill').style.width = (((currentQuestion+1)/qs.length)*100) + '%';
+}
+
+function updateNavigation() {
+    const qs = getQuestions();
+    document.getElementById('prevBtn').disabled = currentQuestion===0;
+    document.getElementById('nextBtn').textContent = currentQuestion===qs.length-1 ? 'نتایج ←' : 'بعدی →';
+}
+
+// ===== SCORING ENGINE =====
+function analyzeResults() {
+    const qs = getQuestions();
+    const votes = {
+        visionary:0, expert:0, problem_solver:0, market_leader:0,
+        transformational:0, premium_creator:0, community_builder:0,
+        strategic_operator:0, creative_innovator:0, mentor_guide:0,
+        empowerer:0, authentic_storyteller:0
+    };
+
+    answers.forEach((ans, idx) => {
+        if (ans.optionIdx !== null && qs[idx]) {
+            const arch = qs[idx].signals[ans.optionIdx];
+            if (arch !== undefined && votes[arch] !== undefined) votes[arch]++;
+        }
+    });
+
+    const totalVotes = Object.values(votes).reduce((a,b)=>a+b,0) || 1;
+    const archetype = Object.entries(votes).sort((a,b)=>b[1]-a[1])[0][0];
+
+    const topArchetypes = Object.entries(votes).sort((a,b)=>b[1]-a[1]).slice(0,3)
+        .map(([type,score]) => ({ type, score:Math.round((score/totalVotes)*100) }));
+
+    const confidence = Math.round((votes[archetype]/totalVotes)*100);
+
+    const signals = {
+        identity:  votes.visionary + votes.authentic_storyteller + votes.creative_innovator,
+        expertise: votes.expert + votes.mentor_guide + votes.strategic_operator,
+        impact:    votes.transformational + votes.empowerer + votes.community_builder,
+        growth:    votes.market_leader + votes.problem_solver + votes.premium_creator
+    };
+
+    quizResult = { archetype, votes, signals, totalVotes, confidence, topArchetypes, path:selectedPath };
+
+    sendResultsEmail(quizResult);
+    saveToCRM(quizResult);
+    displayResults();
+}
+
+// ===== DISPLAY RESULTS =====
+function displayResults() {
+    const { archetype, signals, totalVotes, confidence, topArchetypes } = quizResult;
+    const data = archetypeData[archetype];
+    if (!data) { alert('خطا: آرکتایپ پیدا نشد — ' + archetype); return; }
+
+    document.getElementById('archetypeEmoji').textContent = data.emoji;
+    document.getElementById('archetypeTitle').textContent = data.name;
+    document.getElementById('archetypeSubtitle').textContent = data.subtitle;
+    document.getElementById('narrativeText').textContent = data.narrative;
+
+    setTimeout(() => {
+        const fill = document.getElementById('confidenceBarFill');
+        const pct  = document.getElementById('confidencePct');
+        if (fill) fill.style.width = confidence + '%';
+        if (pct)  pct.textContent  = confidence + '%';
+    }, 100);
+
+    const signalOrder = ['identity','expertise','impact','growth'];
+    const grid = document.getElementById('signalsGrid');
+    grid.innerHTML = '';
+    const maxSig = Math.max(...signalOrder.map(k => signals[k]||0), 1);
+    signalOrder.forEach(key => {
+        const count = signals[key] || 0;
+        const pct   = Math.round((count/totalVotes)*100);
+        const barW  = Math.round((count/maxSig)*100);
+        const item  = document.createElement('div');
+        item.className = 'signal-item';
+        item.innerHTML =
+            '<div class="signal-header">' +
+              '<span class="signal-name">' + signalLabels[key].fa + '</span>' +
+              '<span class="signal-count">' + pct + '%</span>' +
+            '</div>' +
+            '<div class="signal-track"><div class="signal-bar" id="sig_' + key + '" style="width:0%"></div></div>' +
+            '<div class="signal-pct">' + count + ' از ' + totalVotes + ' سوال</div>';
+        grid.appendChild(item);
+        setTimeout(() => { const el = document.getElementById('sig_'+key); if(el) el.style.width = barW+'%'; }, 200);
+    });
+
+    // ===== IKIGAI ANALYSIS =====
+    const ikigai = {
+        passion:    { fa:'اشتیاق', en:'Passion',    pct: Math.round((signals.identity  / totalVotes)*100), cls:'passion'    },
+        mission:    { fa:'مأموریت', en:'Mission',   pct: Math.round((signals.impact    / totalVotes)*100), cls:'mission'    },
+        profession: { fa:'تخصص',   en:'Profession', pct: Math.round((signals.expertise / totalVotes)*100), cls:'profession' },
+        vocation:   { fa:'حرفه',   en:'Vocation',   pct: Math.round((signals.growth    / totalVotes)*100), cls:'vocation'   }
+    };
+    const igGrid = document.getElementById('ikigaiGrid');
+    igGrid.innerHTML = '';
+    Object.values(ikigai).forEach(d => {
+        const item = document.createElement('div');
+        item.className = 'ikigai-item';
+        item.innerHTML =
+            '<div class="ikigai-label">' +
+              '<span>' + d.fa + '</span>' +
+              '<span class="ikigai-en">' + d.en + '</span>' +
+            '</div>' +
+            '<div class="ikigai-pct ik-' + d.cls + '-txt">' + d.pct + '%</div>' +
+            '<div class="ikigai-track"><div class="ikigai-bar ik-' + d.cls + '" id="ik_' + d.cls + '" style="width:0%"></div></div>';
+        igGrid.appendChild(item);
+        setTimeout(() => { const el = document.getElementById('ik_' + d.cls); if(el) el.style.width = d.pct + '%'; }, 250);
+    });
+
+    const topEl = document.getElementById('topArchetypes');
+    topEl.innerHTML = '';
+    topArchetypes.forEach((a, idx) => {
+        const d = archetypeData[a.type];
+        if (!d) return;
+        const div = document.createElement('div');
+        div.className = 'archetype-rank rank-' + (idx+1);
+        div.innerHTML =
+            '<div class="rank-label">' + (idx===0?'🥇 اول':idx===1?'🥈 دوم':'🥉 سوم') + '</div>' +
+            '<div class="rank-emoji">' + d.emoji + '</div>' +
+            '<div class="rank-name">' + d.name + '</div>' +
+            '<div class="rank-score">' + a.score + '%</div>';
+        topEl.appendChild(div);
+    });
+
+    switchPage("resultsPage");
+}
+
+// ===== PLAN MODALS =====
+function openPlanModal(plan) {
+    if (!quizResult) return;
+    const arch = quizResult.archetype;
+    const data = archetypeData[arch] || {};
+
+    if (plan === 'queen') {
+        const body = document.getElementById('queenModalBody');
+        body.innerHTML =
+            '<div class="benefit-hero">👑 <span>QUEEN</span> — تحلیل اختصاصی برند شما</div>' +
+            '<p class="benefit-intro">آرکتایپ شما: <strong>' + (data.emoji||'') + ' ' + (data.name||arch) + '</strong></p>' +
+            '<ul class="benefit-list">' +
+            '<li>✦ روایت عمیق برند شما — ۵ پاراگراف اختصاصی</li>' +
+            '<li>✦ ۳ نقطه قوت رقابتی که رقبا نمی‌توانند کپی کنند</li>' +
+            '<li>✦ نقطه آسیب‌پذیر برند + راه‌حل عملی</li>' +
+            '<li>✦ استراتژی تمرکز ۹۰ روزه</li>' +
+            '<li>✦ ایمیل سکوانس ۴ هفته‌ای اختصاصی</li>' +
+            '<li>✦ راهنمای درآمدزایی از آرکتایپ شما</li>' +
+            '</ul>' +
+            '<div class="benefit-note">پس از پرداخت، گزارش کامل ظرف ۲۴ ساعت به ایمیل شما ارسال می‌شود.</div>';
+    }
+
+    if (plan === 'king') {
+        const body = document.getElementById('kingModalBody');
+        body.innerHTML =
+            '<div class="benefit-hero king-hero">🔥 <span>KING</span> — تحلیل پریمیوم + جلسه ۴۵ دقیقه‌ای</div>' +
+            '<p class="benefit-intro">آرکتایپ شما: <strong>' + (data.emoji||'') + ' ' + (data.name||arch) + '</strong></p>' +
+            '<ul class="benefit-list king-list">' +
+            '<li>✦ همه موارد QUEEN +</li>' +
+            '<li>✦ روایت عمیق ۲۰۰ کلمه‌ای برند</li>' +
+            '<li>✦ تحلیل دقیق سیگنال‌های برند شما</li>' +
+            '<li>✦ مرحله فعلی برند + نقشه راه</li>' +
+            '<li>✦ تحلیل آمادگی درآمدزایی</li>' +
+            '<li>✦ ۳ فرصت اولویت‌دار ۹۰ روزه</li>' +
+            '<li>🎙️ جلسه ۴۵ دقیقه ۱:۱ با پیمان اکبری</li>' +
+            '</ul>' +
+            '<div class="benefit-note">پس از پرداخت، گزارش + لینک رزرو جلسه به ایمیل و واتساپ شما ارسال می‌شود.</div>';
+    }
+
+    document.getElementById(plan + 'Modal').classList.add('active');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+document.addEventListener('click', e => {
+    if (e.target.classList.contains('modal')) e.target.classList.remove('active');
+});
+
+function buyViaWhatsApp(plan) {
+    if (!quizResult) return;
+    const data = archetypeData[quizResult.archetype] || {};
+    const pathLabel = quizResult.path === 'business' ? 'برند تجاری' : 'برند فردی';
+    const planLabel = plan === 'queen' ? 'QUEEN (299,000 تومان)' : 'KING (599,000 تومان)';
+    const msg = 'سلام پیمان 👋\n\nمی‌خوام پلن ' + planLabel + ' رو بخرم.\n\n' +
+        'نام: ' + (userData.name || '-') + '\n' +
+        'ایمیل: ' + (userData.email || '-') + '\n' +
+        'آرکتایپ: ' + (data.emoji||'') + ' ' + (data.name||quizResult.archetype) + '\n' +
+        'مسیر: ' + pathLabel + '\n' +
+        'اطمینان: ' + quizResult.confidence + '%';
+    // Use location.href to avoid popup blockers
+    const waUrl = 'https://wa.me/989119178178?text=' + encodeURIComponent(msg);
+    const a = document.createElement('a');
+    a.href = waUrl;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+// ===== DARK / LIGHT MODE =====
+let isDark = localStorage.getItem('theme') === 'dark';
+
+function applyTheme() {
+    document.body.classList.toggle('dark', isDark);
+    const sun  = document.getElementById('sunIcon');
+    const moon = document.getElementById('moonIcon');
+    if (sun)  sun.style.display  = isDark ? 'none'  : 'block';
+    if (moon) moon.style.display = isDark ? 'block' : 'none';
+}
+
+function toggleTheme() {
+    isDark = !isDark;
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    applyTheme();
+}
+
+// ===== LANGUAGE TOGGLE =====
+let isEN = localStorage.getItem('lang') === 'en';
+
+function applyLang() {
+    const L   = isEN ? 'en' : 'fa';
+    const btn = document.getElementById('langLabel');
+    if (btn) btn.textContent = isEN ? 'FA' : 'EN';
+    document.documentElement.setAttribute('lang', isEN ? 'en' : 'fa');
+    document.documentElement.setAttribute('dir',  isEN ? 'ltr' : 'rtl');
+    document.querySelectorAll('[data-fa]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + L);
+    });
+}
+
+function toggleLang() {
+    isEN = !isEN;
+    localStorage.setItem('lang', isEN ? 'en' : 'fa');
+    applyLang();
+}
+
+// ===== PAGE SWITCH =====
+function switchPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const el = document.getElementById(name);
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+// ===== INIT =====
+window.onload = function() {
+    try {
+        const saved = localStorage.getItem('ikigai_user');
+        if (saved) userData = JSON.parse(saved);
+    } catch(e) {}
+
+    applyTheme();
+    applyLang();
+
+    if (window.google) initGoogleOneTap();
+    else {
+        var iv = setInterval(function() {
+            if (window.google) { initGoogleOneTap(); clearInterval(iv); }
+        }, 500);
+        setTimeout(function() { clearInterval(iv); }, 5000);
+    }
+    console.log('Ikigai Quiz v5 — Ready ✓');
+};
+</script>
+</body>
+</html>
